@@ -51,16 +51,41 @@ class FacilityHeaderControls extends StatelessWidget {
             ),
             const Spacer(),
             const _SaveControl(),
-            CircularButton(
-              icon: SolarIconsOutline.share,
-              size: buttonSize,
-              backgroundColor: Colors.black.withValues(alpha: 0.3),
-              iconColor: Colors.white,
-              onPressed: () {},
-            ),
+            const _ShareControl(),
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Opens the platform share sheet with a link to this facility.
+class _ShareControl extends StatelessWidget {
+  const _ShareControl();
+
+  @override
+  Widget build(BuildContext context) {
+    return CircularButton(
+      icon: SolarIconsOutline.share,
+      size: FacilityHeaderControls.buttonSize,
+      backgroundColor: Colors.black.withValues(alpha: 0.3),
+      iconColor: Colors.white,
+      onPressed: () => _share(context),
+    );
+  }
+
+  void _share(BuildContext context) {
+    final facility = context.read<FacilityDetailsCubit>().state.facility;
+    final l10n = context.l10n;
+    // A facility opened from a link has no name until its profile lands.
+    final name = facility.name.trim();
+
+    context.shareDeepLink(
+      FacilityDeepLink(facility.id),
+      message: name.isEmpty
+          ? l10n.facilityDetails_shareMessageUnnamed
+          : l10n.facilityDetails_shareMessage(name),
+      subject: name.isEmpty ? null : name,
     );
   }
 }

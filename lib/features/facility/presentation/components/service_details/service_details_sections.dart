@@ -30,7 +30,7 @@ class ServiceDetailsSections extends StatelessWidget {
       if (details.instructors.isNotEmpty)
         _Section(
           title: l10n.facilityDetails_instructorsSectionTitle,
-          child: _BodyText(details.instructors.map((i) => i.fullName).join(', ')),
+          child: _InstructorsText(details.instructors),
         ),
       if (details.tickets.isNotEmpty)
         _Section(
@@ -80,5 +80,33 @@ class _BodyText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text(text, style: context.typography.book14.secondary(context));
+  }
+}
+
+/// Instructor names, comma separated. Registered Coflow instructors are
+/// tinted blue, as in the design; names the facility typed stay plain.
+class _InstructorsText extends StatelessWidget {
+  const _InstructorsText(this.instructors);
+
+  final List<FacilityServiceInstructorEntity> instructors;
+
+  @override
+  Widget build(BuildContext context) {
+    final plain = context.typography.book14.secondary(context);
+    final registered = plain.copyWith(color: context.colors.skyBluePrimary);
+
+    return Text.rich(
+      TextSpan(
+        children: [
+          for (final (index, instructor) in instructors.indexed) ...[
+            if (index > 0) TextSpan(text: ', ', style: plain),
+            TextSpan(
+              text: instructor.fullName,
+              style: instructor.isRegistered ? registered : plain,
+            ),
+          ],
+        ],
+      ),
+    );
   }
 }

@@ -24,15 +24,13 @@ class SearchResultsView extends StatelessWidget {
       buildWhen: (previous, current) =>
           previous.selectedType != current.selectedType || previous.query != current.query,
       builder: (context, state) {
-        return MainAnimatedSwitcher.scaleFade(
-          child: KeyedSubtree(
-            key: ValueKey(state.selectedType),
-            child: switch (state.selectedType) {
-              SearchType.business => const _BusinessResults(),
-              SearchType.instructor => const _InstructorResults(),
-              SearchType.service => const _ServiceResults(),
-            },
-          ),
+        return FadeSwitcher(
+          value: state.selectedType,
+          child: switch (state.selectedType) {
+            SearchType.business => const _BusinessResults(),
+            SearchType.instructor => const _InstructorResults(),
+            SearchType.service => const _ServiceResults(),
+          },
         );
       },
     );

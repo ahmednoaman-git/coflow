@@ -54,7 +54,6 @@ class _DeleteAccountDialogState extends State<DeleteAccountDialog> {
               borderRadius: BorderRadius.circular(context.spacing.s8),
               onTap: () => setState(() => _understood = !_understood),
               child: Row(
-                crossAxisAlignment: .start,
                 spacing: context.spacing.s8,
                 children: [
                   SizedBox.square(
@@ -62,6 +61,8 @@ class _DeleteAccountDialogState extends State<DeleteAccountDialog> {
                     child: Checkbox(
                       value: _understood,
                       activeColor: danger,
+                      materialTapTargetSize: .shrinkWrap,
+                      visualDensity: VisualDensity.compact,
                       side: BorderSide(color: context.colors.strokeSecondary, width: 1.5),
                       onChanged: (value) => setState(() => _understood = value ?? false),
                     ),
@@ -87,10 +88,13 @@ class _DeleteAccountDialogState extends State<DeleteAccountDialog> {
                   ),
                 ),
                 Expanded(
+                  // Styled by hand while locked: MainButton's own disabled look
+                  // halves a custom colour, leaving grey text on pale pink.
+                  // A null onPressed still makes it inert.
                   child: MainButton(
                     text: l10n.deleteAccount_confirm,
-                    backgroundColor: danger,
-                    isDisabled: !_understood,
+                    backgroundColor: _understood ? danger : context.colors.backgroundGreyTwo,
+                    textColor: _understood ? null : context.colors.textTertiary,
                     onPressed: _understood ? () => Navigator.of(context).pop(true) : null,
                   ),
                 ),

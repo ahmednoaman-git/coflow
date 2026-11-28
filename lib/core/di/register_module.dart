@@ -1,3 +1,4 @@
+import 'package:app_links/app_links.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:injectable/injectable.dart';
@@ -22,6 +23,10 @@ abstract class RegisterModule {
   @lazySingleton
   DioClient dioClient(AuthInterceptor authInterceptor) =>
       DioClient(authInterceptor: authInterceptor);
+
+  /// The platform's app/universal link channel (a singleton of its own).
+  @lazySingleton
+  AppLinks get appLinks => AppLinks();
 
   /// Register Dio instance from DioClient
   @lazySingleton

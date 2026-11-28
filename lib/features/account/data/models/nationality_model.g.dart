@@ -15,7 +15,5 @@ NationalityModel _$NationalityModelFromJson(Map<String, dynamic> json) =>
       return val;
     });
 
-Map<String, dynamic> _$NationalityModelToJson(NationalityModel instance) => <String, dynamic>{
-  'id': instance.id,
-  'name': instance.name,
-};
+Map<String, dynamic> _$NationalityModelToJson(NationalityModel instance) =>
+    <String, dynamic>{'id': instance.id, 'name': instance.name};

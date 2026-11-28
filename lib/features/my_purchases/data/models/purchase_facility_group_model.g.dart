@@ -12,12 +12,14 @@ PurchaseFacilityGroupModel _$PurchaseFacilityGroupModelFromJson(
   final val = PurchaseFacilityGroupModel(
     id: $checkedConvert('id', (v) => (v as num).toInt()),
     name: $checkedConvert('name', (v) => v as String?),
+    logo: $checkedConvert('logo', (v) => v as String?),
     tags: $checkedConvert(
       'tags',
       (v) =>
           (v as List<dynamic>?)
               ?.map(
-                (e) => PurchaseGroupTagModel.fromJson(e as Map<String, dynamic>),
+                (e) =>
+                    PurchaseGroupTagModel.fromJson(e as Map<String, dynamic>),
               )
               .toList() ??
           [],

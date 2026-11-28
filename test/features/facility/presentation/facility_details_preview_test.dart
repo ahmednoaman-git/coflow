@@ -101,7 +101,7 @@ void main() {
     expect(facility.name, 'SUEZ');
   });
 
-  test('services are requested with the resolved account type', () async {
+  test('services are requested for the facility and listing type', () async {
     final repository = _StubRepository()..answer.complete();
     final cubit = _open(repository, _preview, isPreview: true);
     await Future<void>.delayed(Duration.zero);
@@ -109,7 +109,8 @@ void main() {
     cubit.ensureServicesLoaded(FacilityServiceType.flow);
     await Future<void>.delayed(Duration.zero);
 
-    expect(repository.serviceRequests.single.accountType, isA<FlowAccount>());
+    expect(repository.serviceRequests.single.facilityId, _preview.id);
+    expect(repository.serviceRequests.single.type, FacilityServiceType.flow);
   });
 
   test("a full card keeps its tabs: the profile doesn't change its subscription", () async {

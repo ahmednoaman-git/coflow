@@ -34,14 +34,14 @@ abstract class FacilityServiceInstructorEntity with _$FacilityServiceInstructorE
 
   const factory FacilityServiceInstructorEntity({
     required int id,
-    required String firstName,
-    required String lastName,
-  }) = _FacilityServiceInstructorEntity;
+    required String fullName,
 
-  String get fullName => '$firstName $lastName';
+    /// A Coflow instructor account, as opposed to a name the facility typed.
+    required bool isRegistered,
+  }) = _FacilityServiceInstructorEntity;
 }
 
-/// Full details for a single service/flow/course.
+/// Full details for a single GO/PRO activity or flow.
 @freezed
 abstract class FacilityServiceDetailsEntity with _$FacilityServiceDetailsEntity {
   const factory FacilityServiceDetailsEntity({

@@ -12,6 +12,8 @@ export 'async/async.dart';
 export 'caching/caching.dart';
 // Auth State
 export 'data/data.dart';
+// Deep Links
+export 'deep_links/deep_links.dart';
 // Dependency Injection
 export 'di/injection.dart';
 // Domain

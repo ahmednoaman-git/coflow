@@ -98,6 +98,10 @@ abstract final class FacilityProfileMapper {
       },
       statusMessage: model.statusMsg,
       views: model.views,
+      activityLine: switch (model.activityLineId) {
+        final id? => ActivityLineEntity.fromId(id),
+        null => null,
+      },
       mainBranch: (model.main != null && model.main!.name.trim().isNotEmpty)
           ? MainBranchEntity(
               id: model.main!.id,

@@ -22,14 +22,17 @@ PurchasedTicketModel _$PurchasedTicketModelFromJson(
     status: $checkedConvert('status', (v) => v as String?),
     ticket: $checkedConvert(
       'ticket',
-      (v) => v == null ? null : PurchasedTicketInfoModel.fromJson(v as Map<String, dynamic>),
+      (v) => v == null
+          ? null
+          : PurchasedTicketInfoModel.fromJson(v as Map<String, dynamic>),
     ),
     services: $checkedConvert(
       'services',
       (v) =>
           (v as List<dynamic>?)
               ?.map(
-                (e) => PurchasedServiceModel.fromJson(e as Map<String, dynamic>),
+                (e) =>
+                    PurchasedServiceModel.fromJson(e as Map<String, dynamic>),
               )
               .toList() ??
           [],

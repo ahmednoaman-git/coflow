@@ -44,9 +44,9 @@ class FacilityDetailsCubit extends Cubit<FacilityDetailsState> {
   late final AsyncRequestManager<FacilityDetailsState, List<FacilityPromotionEntity>>
   promotionsManager;
   late final AsyncRequestManager<FacilityDetailsState, List<FacilityTicketEntity>> ticketsManager;
-  late final AsyncRequestManager<FacilityDetailsState, FacilityServicesEntity> activitiesManager;
+  late final AsyncRequestManager<FacilityDetailsState, FacilityServicesEntity> goManager;
   late final AsyncRequestManager<FacilityDetailsState, FacilityServicesEntity> flowsManager;
-  late final AsyncRequestManager<FacilityDetailsState, FacilityServicesEntity> coursesManager;
+  late final AsyncRequestManager<FacilityDetailsState, FacilityServicesEntity> proManager;
 
   void _initManagers() {
     profileManager = AsyncRequestManager(
@@ -89,11 +89,11 @@ class FacilityDetailsCubit extends Cubit<FacilityDetailsState> {
       ),
     );
 
-    activitiesManager = AsyncRequestManager(
+    goManager = AsyncRequestManager(
       accessor: (
-        getPartialState: (state) => state.activitiesRequest,
+        getPartialState: (state) => state.goRequest,
         getWholeState: () => state,
-        setWholeState: (state, partial) => state.copyWith(activitiesRequest: partial),
+        setWholeState: (state, partial) => state.copyWith(goRequest: partial),
       ),
       emit: emit,
     );
@@ -107,11 +107,11 @@ class FacilityDetailsCubit extends Cubit<FacilityDetailsState> {
       emit: emit,
     );
 
-    coursesManager = AsyncRequestManager(
+    proManager = AsyncRequestManager(
       accessor: (
-        getPartialState: (state) => state.coursesRequest,
+        getPartialState: (state) => state.proRequest,
         getWholeState: () => state,
-        setWholeState: (state, partial) => state.copyWith(coursesRequest: partial),
+        setWholeState: (state, partial) => state.copyWith(proRequest: partial),
       ),
       emit: emit,
     );
@@ -236,6 +236,15 @@ class FacilityDetailsCubit extends Cubit<FacilityDetailsState> {
       return state.copyWith(
         isResolved: true,
         facility: facility.copyWith(
+          // A deep link knows only the id, so the identity comes from here too;
+          // a richer preview keeps what it was opened with where this is blank.
+          name: facility.name.isEmpty ? profile.name : facility.name,
+          description: facility.description.isEmpty
+              ? profile.title ?? facility.description
+              : facility.description,
+          logoUrl: facility.logoUrl ?? profile.logoUrl,
+          coverUrl: facility.coverUrl ?? profile.coverUrl,
+          activityLine: profile.activityLine ?? facility.activityLine,
           accountType: profile.accountType ?? facility.accountType,
           subscriptionStatus: profile.subscriptionStatus ?? facility.subscriptionStatus,
           status: profile.status ?? facility.status,
@@ -259,6 +268,11 @@ class FacilityDetailsCubit extends Cubit<FacilityDetailsState> {
     if (tab == FacilityDetailsTab.pricing) {
       _ensurePricingTabLoaded(state.selectedPricingTab);
     }
+  }
+
+  void setSelectedActivityType(FacilityServiceType type) {
+    if (type == state.selectedActivityType) return;
+    emit(state.copyWith(selectedActivityType: type));
   }
 
   void setSelectedPricingTab(FacilityPricingTab tab) {
@@ -294,30 +308,22 @@ class FacilityDetailsCubit extends Cubit<FacilityDetailsState> {
   Future<void> refreshTickets() => ticketsManager.refresh();
 
   /// Returns the manager backing the given services listing [type], so the
-  /// services tab UI can stay generic across activities/flows/courses.
+  /// services tab UI can stay generic across GO/PRO activities and flows.
   AsyncRequestManager<FacilityDetailsState, FacilityServicesEntity> servicesManagerFor(
     FacilityServiceType type,
   ) {
     return switch (type) {
-      FacilityServiceType.activity => activitiesManager,
+      FacilityServiceType.go => goManager,
       FacilityServiceType.flow => flowsManager,
-      FacilityServiceType.course => coursesManager,
+      FacilityServiceType.pro => proManager,
     };
   }
 
   void ensureServicesLoaded(FacilityServiceType type) {
     final manager = servicesManagerFor(type);
     if (manager.isLoading || manager.isSuccess) return;
-    // Built now rather than up front: a preview learns its account type, which
-    // decides the request, only once the profile is in.
     manager.execute(
-      _getFacilityServices(
-        GetFacilityServicesDto(
-          facilityId: state.facility.id,
-          type: type,
-          accountType: state.facility.accountType,
-        ),
-      ),
+      _getFacilityServices(GetFacilityServicesDto(facilityId: state.facility.id, type: type)),
     );
   }
 

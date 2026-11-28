@@ -45,7 +45,8 @@ class NavigationRootScreen extends StatelessWidget {
           homeIndex: CoflowBottomNavBar.centreSlot,
           transitionBuilder: (context, child, animation) =>
               FadeTransition(opacity: animation, child: child),
-          builder: (context, child) => _NavigationScaffold(child: child),
+          // Inside the tabs router, which deep links navigate through.
+          builder: (context, child) => DeepLinkHandler(child: _NavigationScaffold(child: child)),
         ),
       ),
     );

@@ -42,7 +42,7 @@ void main() {
       expect(config.serviceTypes, [FacilityServiceType.flow]);
     });
 
-    test('Pro premium gets the Calendar variant with an activities/courses toggle', () {
+    test('Pro premium gets the Calendar variant with a GO/PRO toggle', () {
       final config = FacilityScheduleConfig.forFacility(
         _facility(const ProAccount(), SubscriptionStatus.active),
       );
@@ -50,8 +50,8 @@ void main() {
       expect(config.showsMonthNavigator, isTrue);
       expect(config.showsCapacity, isTrue);
       expect(config.showsTypeToggle, isTrue);
-      expect(config.serviceTypes, [FacilityServiceType.activity, FacilityServiceType.course]);
-      expect(config.initialType, FacilityServiceType.activity);
+      expect(config.serviceTypes, [FacilityServiceType.go, FacilityServiceType.pro]);
+      expect(config.initialType, FacilityServiceType.go);
     });
 
     test('an inactive subscription drops to the basic Schedule variant', () {

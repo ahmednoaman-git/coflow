@@ -20,6 +20,7 @@ class FacilityServiceDetailsModel {
     this.tickets = const <FacilityServiceTicketModel>[],
     this.locations = const <FacilityServiceLocationModel>[],
     this.instructors = const <FacilityServiceInstructorModel>[],
+    this.otherInstructors = const <FacilityServiceInstructorModel>[],
     this.images = const <FacilityServiceImageModel>[],
   });
 
@@ -39,8 +40,13 @@ class FacilityServiceDetailsModel {
   @JsonKey(defaultValue: <FacilityServiceLocationModel>[])
   final List<FacilityServiceLocationModel> locations;
 
+  /// Registered Coflow instructors (`full_name`), PRO activities only.
   @JsonKey(defaultValue: <FacilityServiceInstructorModel>[])
   final List<FacilityServiceInstructorModel> instructors;
+
+  /// Instructors typed in by the facility (`first_name`/`last_name`).
+  @JsonKey(defaultValue: <FacilityServiceInstructorModel>[])
+  final List<FacilityServiceInstructorModel> otherInstructors;
 
   @JsonKey(defaultValue: <FacilityServiceImageModel>[])
   final List<FacilityServiceImageModel> images;
@@ -98,13 +104,29 @@ class FacilityServiceLocationModel {
 class FacilityServiceInstructorModel {
   const FacilityServiceInstructorModel({
     required this.id,
-    required this.firstName,
-    required this.lastName,
+    this.fullName,
+    this.firstName,
+    this.lastName,
   });
 
   final int id;
-  final String firstName;
-  final String lastName;
+
+  /// Set on registered instructors (`instructors`).
+  final String? fullName;
+
+  /// Set on free-text instructors (`other_instructors`).
+  final String? firstName;
+  final String? lastName;
+
+  /// The display name, whichever shape the entry came in.
+  String get name {
+    final full = fullName?.trim() ?? '';
+    if (full.isNotEmpty) return full;
+    return [
+      firstName,
+      lastName,
+    ].map((part) => part?.trim() ?? '').where((part) => part.isNotEmpty).join(' ');
+  }
 
   factory FacilityServiceInstructorModel.fromJson(Map<String, dynamic> json) =>
       _$FacilityServiceInstructorModelFromJson(json);

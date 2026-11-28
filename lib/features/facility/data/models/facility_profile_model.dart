@@ -146,6 +146,7 @@ class FacilityProfileModel {
     this.status,
     this.statusMsg,
     this.views,
+    this.activityLineId,
   });
 
   final int id;
@@ -233,6 +234,7 @@ class FacilityProfileModel {
   final String? status;
   final String? statusMsg;
   final int? views;
+  final int? activityLineId;
 
   factory FacilityProfileModel.fromJson(Map<String, dynamic> json) =>
       _$FacilityProfileModelFromJson(json);

@@ -54,15 +54,18 @@ SavedProfileModel _$SavedProfileModelFromJson(Map<String, dynamic> json) =>
         type: $checkedConvert('type', (v) => v as String?),
         facility: $checkedConvert(
           'facility',
-          (v) => v == null ? null : FacilityModel.fromJson(v as Map<String, dynamic>),
+          (v) => v == null
+              ? null
+              : FacilityModel.fromJson(v as Map<String, dynamic>),
         ),
       );
       return val;
     }, fieldKeyMap: const {'facilityId': 'facility_id'});
 
-Map<String, dynamic> _$SavedProfileModelToJson(SavedProfileModel instance) => <String, dynamic>{
-  'id': instance.id,
-  'facility_id': instance.facilityId,
-  'type': instance.type,
-  'facility': instance.facility,
-};
+Map<String, dynamic> _$SavedProfileModelToJson(SavedProfileModel instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'facility_id': instance.facilityId,
+      'type': instance.type,
+      'facility': instance.facility,
+    };

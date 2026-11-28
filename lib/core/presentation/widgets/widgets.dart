@@ -10,6 +10,7 @@ export 'circular_button.dart';
 export 'coming_soon_view.dart';
 export 'empty_state_view.dart';
 export 'ez_file_upload.dart';
+export 'fade_switcher.dart';
 export 'faq/faq.dart';
 export 'ez_segmented_control.dart';
 export 'ez_sliding_selector.dart';

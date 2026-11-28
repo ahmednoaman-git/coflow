@@ -38,28 +38,32 @@ class _FacilityDetailsScreenState extends State<FacilityDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final (activityLineColor, activityLineBackground) = widget.facility.activityLine.getColors(
-      context,
-    );
-
     return BlocProvider<FacilityDetailsCubit>(
       create: (context) =>
           getIt<FacilityDetailsCubit>(param1: widget.facility, param2: widget.isPreview),
       // The cubit's copy, not `widget.facility`: it picks up the payment type
-      // from the freshly read profile.
+      // from the freshly read profile — and, for a preview opened from a link,
+      // the name, images and activity line too.
       child:
           BlocSelector<FacilityDetailsCubit, FacilityDetailsState, (CollapsedFacilityEntity, bool)>(
             selector: (state) => (state.facility, state.isResolved),
-            builder: (context, selected) => FacilityDataProvider(
-              scrollController: _scrollController,
-              facility: selected.$1,
-              isResolved: selected.$2,
-              activityLineColor: activityLineColor,
-              activityLineBackground: activityLineBackground,
-              child: Scaffold(
-                body: FacilityScreenBody(scrollController: _scrollController),
-              ),
-            ),
+            builder: (context, selected) {
+              final (facility, isResolved) = selected;
+              final (activityLineColor, activityLineBackground) = facility.activityLine.getColors(
+                context,
+              );
+
+              return FacilityDataProvider(
+                scrollController: _scrollController,
+                facility: facility,
+                isResolved: isResolved,
+                activityLineColor: activityLineColor,
+                activityLineBackground: activityLineBackground,
+                child: Scaffold(
+                  body: FacilityScreenBody(scrollController: _scrollController),
+                ),
+              );
+            },
           ),
     );
   }

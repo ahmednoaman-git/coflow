@@ -15,7 +15,5 @@ CouponTargetModel _$CouponTargetModelFromJson(Map<String, dynamic> json) =>
       return val;
     });
 
-Map<String, dynamic> _$CouponTargetModelToJson(CouponTargetModel instance) => <String, dynamic>{
-  'id': instance.id,
-  'name': instance.name,
-};
+Map<String, dynamic> _$CouponTargetModelToJson(CouponTargetModel instance) =>
+    <String, dynamic>{'id': instance.id, 'name': instance.name};
