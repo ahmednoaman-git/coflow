@@ -615,11 +615,17 @@ abstract class AppLocalizations {
   /// **'Flows'**
   String get facilityDetails_flowsTab;
 
-  /// No description provided for @facilityDetails_coursesTab.
+  /// No description provided for @facilityDetails_goSegment.
   ///
   /// In en, this message translates to:
-  /// **'Courses'**
-  String get facilityDetails_coursesTab;
+  /// **'GO'**
+  String get facilityDetails_goSegment;
+
+  /// No description provided for @facilityDetails_proSegment.
+  ///
+  /// In en, this message translates to:
+  /// **'PRO'**
+  String get facilityDetails_proSegment;
 
   /// No description provided for @facilityDetails_pricingTab.
   ///
@@ -951,11 +957,11 @@ abstract class AppLocalizations {
   /// **'No flows available yet'**
   String get facilityDetails_noFlows;
 
-  /// No description provided for @facilityDetails_noCourses.
+  /// No description provided for @facilityDetails_noProActivities.
   ///
   /// In en, this message translates to:
-  /// **'No courses available yet'**
-  String get facilityDetails_noCourses;
+  /// **'No PRO activities available yet'**
+  String get facilityDetails_noProActivities;
 
   /// No description provided for @facilityDetails_folderTitle.
   ///
@@ -1089,12 +1095,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{No Activities} =1{1 Activity} other{{count} Activities}}'**
   String facilitySchedule_activityCount(int count);
 
-  /// No description provided for @facilitySchedule_courseCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No Courses} =1{1 Course} other{{count} Courses}}'**
-  String facilitySchedule_courseCount(int count);
-
   /// No description provided for @facilitySchedule_ladiesOnly.
   ///
   /// In en, this message translates to:
@@ -1113,11 +1113,11 @@ abstract class AppLocalizations {
   /// **'No activities scheduled on this day'**
   String get facilitySchedule_noActivities;
 
-  /// No description provided for @facilitySchedule_noCourses.
+  /// No description provided for @facilitySchedule_noProActivities.
   ///
   /// In en, this message translates to:
-  /// **'No courses scheduled on this day'**
-  String get facilitySchedule_noCourses;
+  /// **'No PRO activities scheduled on this day'**
+  String get facilitySchedule_noProActivities;
 
   /// No description provided for @facilitySchedule_waitingCount.
   ///
@@ -1521,11 +1521,11 @@ abstract class AppLocalizations {
   /// **'Flow'**
   String get search_typeFlow;
 
-  /// No description provided for @search_typeCourse.
+  /// No description provided for @search_typeProActivity.
   ///
   /// In en, this message translates to:
-  /// **'Course'**
-  String get search_typeCourse;
+  /// **'PRO Activity'**
+  String get search_typeProActivity;
 
   /// No description provided for @search_noResults.
   ///
@@ -1610,6 +1610,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t update your saved profiles'**
   String get facilityDetails_saveFailed;
+
+  /// Text shared with a facility's link, above the URL.
+  ///
+  /// In en, this message translates to:
+  /// **'Check out {name} on Coflow'**
+  String facilityDetails_shareMessage(String name);
+
+  /// Text shared with a facility's link while its name is still loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Check out this place on Coflow'**
+  String get facilityDetails_shareMessageUnnamed;
 
   /// No description provided for @facilityDetails_trackingOn.
   ///
@@ -2175,6 +2187,12 @@ abstract class AppLocalizations {
   /// **'Preferences'**
   String get preferences_title;
 
+  /// No description provided for @preferences_heroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What moves you?'**
+  String get preferences_heroTitle;
+
   /// No description provided for @preferences_subtitle.
   ///
   /// In en, this message translates to:
@@ -2210,6 +2228,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pick at least one activity to save.'**
   String get preferences_pickAtLeastOne;
+
+  /// No description provided for @preferences_recenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the middle'**
+  String get preferences_recenter;
 
   /// No description provided for @notifications_title.
   ///

@@ -121,6 +121,7 @@ abstract class FacilityProfileEntity with _$FacilityProfileEntity {
     FacilityStatus? status,
     String? statusMessage,
     int? views,
+    ActivityLineEntity? activityLine,
   }) = _FacilityProfileEntity;
 
   const FacilityProfileEntity._();

@@ -25,8 +25,8 @@ class ScheduleDaySummary extends StatelessWidget {
 
     final countLabel = switch (type) {
       FacilityServiceType.flow => l10n.facilitySchedule_flowCount(sessionCount),
-      FacilityServiceType.activity => l10n.facilitySchedule_activityCount(sessionCount),
-      FacilityServiceType.course => l10n.facilitySchedule_courseCount(sessionCount),
+      FacilityServiceType.go ||
+      FacilityServiceType.pro => l10n.facilitySchedule_activityCount(sessionCount),
     };
 
     return Row(

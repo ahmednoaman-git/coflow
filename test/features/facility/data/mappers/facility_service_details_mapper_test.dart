@@ -15,7 +15,7 @@ void main() {
             FacilityServiceImageModel(id: 2, file: 'first.jpg', sort: 1, type: 'image'),
           ],
         ),
-        FacilityServiceType.activity,
+        FacilityServiceType.go,
       );
 
       expect(entity.imageUrls, ['first.jpg', 'second.jpg']);
@@ -24,7 +24,7 @@ void main() {
     test('falls back to the primary image when images is empty', () {
       final entity = FacilityServiceDetailsMapper.toEntity(
         const FacilityServiceDetailsModel(id: 1, name: 'Test Service', image: 'primary.jpg'),
-        FacilityServiceType.activity,
+        FacilityServiceType.go,
       );
 
       expect(entity.imageUrls, ['primary.jpg']);
@@ -33,7 +33,7 @@ void main() {
     test('returns an empty list when there is no primary image either', () {
       final entity = FacilityServiceDetailsMapper.toEntity(
         const FacilityServiceDetailsModel(id: 1, name: 'Test Service'),
-        FacilityServiceType.activity,
+        FacilityServiceType.go,
       );
 
       expect(entity.imageUrls, isEmpty);
@@ -55,7 +55,7 @@ void main() {
             ),
           ],
         ),
-        FacilityServiceType.activity,
+        FacilityServiceType.go,
       );
 
       expect(entity.tickets.single.discountPrice, isNull);
@@ -78,31 +78,53 @@ void main() {
             ),
           ],
         ),
-        FacilityServiceType.activity,
+        FacilityServiceType.go,
       );
 
       expect(entity.tickets.single.discountPrice, 400);
     });
 
-    test('composes instructor full names', () {
+    test('lists registered instructors first, then the typed-in ones', () {
       final entity = FacilityServiceDetailsMapper.toEntity(
         const FacilityServiceDetailsModel(
           id: 1,
           name: 'Test Service',
-          instructors: [
-            FacilityServiceInstructorModel(id: 1, firstName: 'Amr', lastName: 'Nabil'),
+          instructors: [FacilityServiceInstructorModel(id: 110, fullName: 'Mazen Attia')],
+          otherInstructors: [
+            FacilityServiceInstructorModel(id: 795, firstName: 'Amr', lastName: 'Nabil'),
+            FacilityServiceInstructorModel(id: 796, firstName: ' ', lastName: ''),
           ],
         ),
-        FacilityServiceType.activity,
+        FacilityServiceType.pro,
       );
 
-      expect(entity.instructors.single.fullName, 'Amr Nabil');
+      expect(entity.instructors.map((i) => (i.fullName, i.isRegistered)), [
+        ('Mazen Attia', true),
+        ('Amr Nabil', false),
+      ]);
+    });
+
+    test('parses the live PRO payload, where instructors carry only full_name', () {
+      final model = FacilityServiceDetailsModel.fromJson({
+        'id': 590,
+        'name': 'L2 - Climbing Course',
+        'instructors': [
+          {'id': 110, 'full_name': 'Mazen Attia', 'title': 'Animal Flow Coach'},
+        ],
+        'other_instructors': [
+          {'id': 795, 'first_name': 'Mahmoud', 'last_name': 'Fouad', 'service_id': 590},
+        ],
+      });
+
+      final entity = FacilityServiceDetailsMapper.toEntity(model, FacilityServiceType.pro);
+
+      expect(entity.instructors.map((i) => i.fullName), ['Mazen Attia', 'Mahmoud Fouad']);
     });
 
     test('passes nullable text fields through unchanged', () {
       final entity = FacilityServiceDetailsMapper.toEntity(
         const FacilityServiceDetailsModel(id: 1, name: 'Test Service'),
-        FacilityServiceType.activity,
+        FacilityServiceType.go,
       );
 
       expect(entity.description, isNull);

@@ -23,7 +23,11 @@ abstract final class FacilityServiceDetailsMapper {
       level: FacilityServiceMapper.mapLevel(model.level, requestedType),
       tickets: model.tickets.map(_mapTicket).toList(growable: false),
       locations: model.locations.map(_mapLocation).toList(growable: false),
-      instructors: model.instructors.map(_mapInstructor).toList(growable: false),
+      instructors: [
+        for (final instructor in model.instructors) _mapInstructor(instructor, isRegistered: true),
+        for (final instructor in model.otherInstructors)
+          _mapInstructor(instructor, isRegistered: false),
+      ].where((instructor) => instructor.fullName.isNotEmpty).toList(growable: false),
     );
   }
 
@@ -59,11 +63,14 @@ abstract final class FacilityServiceDetailsMapper {
     return FacilityServiceLocationEntity(id: model.id, name: model.name, link: model.link);
   }
 
-  static FacilityServiceInstructorEntity _mapInstructor(FacilityServiceInstructorModel model) {
+  static FacilityServiceInstructorEntity _mapInstructor(
+    FacilityServiceInstructorModel model, {
+    required bool isRegistered,
+  }) {
     return FacilityServiceInstructorEntity(
       id: model.id,
-      firstName: model.firstName,
-      lastName: model.lastName,
+      fullName: model.name,
+      isRegistered: isRegistered,
     );
   }
 }

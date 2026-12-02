@@ -9,6 +9,7 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:app_links/app_links.dart' as _i327;
 import 'package:dio/dio.dart' as _i361;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart' as _i558;
 import 'package:get_it/get_it.dart' as _i174;
@@ -312,6 +313,7 @@ import '../data/auth/auth_state_manager.dart' as _i224;
 import '../data/locations/datasources/datasources.dart' as _i276;
 import '../data/locations/datasources/locations_remote_datasource.dart' as _i34;
 import '../data/locations/locations_repository_impl.dart' as _i522;
+import '../deep_links/deep_link_service.dart' as _i479;
 import '../domain/repositories/locations_repository.dart' as _i222;
 import '../domain/use_cases/get_locations_use_case.dart' as _i913;
 import '../l10n/localization_cubit/localization_cubit.dart' as _i724;
@@ -339,6 +341,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i558.FlutterSecureStorage>(
       () => registerModule.secureStorage,
     );
+    gh.lazySingleton<_i327.AppLinks>(() => registerModule.appLinks);
     gh.lazySingleton<_i719.FilterFacilitiesUseCase>(
       () => const _i719.FilterFacilitiesUseCase(),
     );
@@ -356,6 +359,10 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i735.FacilitySaveEvents>(
       () => _i735.FacilitySaveEvents(),
+      dispose: (i) => i.dispose(),
+    );
+    gh.lazySingleton<_i479.DeepLinkService>(
+      () => _i479.DeepLinkService(gh<_i327.AppLinks>()),
       dispose: (i) => i.dispose(),
     );
     gh.lazySingleton<_i128.LocalizationManager>(

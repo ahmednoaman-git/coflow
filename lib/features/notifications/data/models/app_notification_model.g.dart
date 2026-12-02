@@ -16,7 +16,9 @@ AppNotificationModel _$AppNotificationModelFromJson(
     createdAt: $checkedConvert('created_at', (v) => v as String?),
     facility: $checkedConvert(
       'facility',
-      (v) => v == null ? null : NotificationFacilityModel.fromJson(v as Map<String, dynamic>),
+      (v) => v == null
+          ? null
+          : NotificationFacilityModel.fromJson(v as Map<String, dynamic>),
     ),
   );
   return val;

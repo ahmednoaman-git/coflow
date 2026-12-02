@@ -84,9 +84,9 @@ class _FacilityCredit extends StatelessWidget {
   Widget build(BuildContext context) {
     final (activityLineColor, _) = result.facility.activityLine.getColors(context);
     final typeLabel = switch (result.type) {
-      FacilityServiceType.activity => context.l10n.search_typeActivity,
+      FacilityServiceType.go => context.l10n.search_typeActivity,
       FacilityServiceType.flow => context.l10n.search_typeFlow,
-      FacilityServiceType.course => context.l10n.search_typeCourse,
+      FacilityServiceType.pro => context.l10n.search_typeProActivity,
       null => null,
     };
 

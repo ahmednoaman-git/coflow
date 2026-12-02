@@ -14,9 +14,9 @@ import 'subscription_status.dart';
 ///
 /// | Feature         | Go basic | Go active | Flow basic | Flow active | Pro basic | Pro active |
 /// |-----------------|----------|-----------|------------|-------------|-----------|------------|
-/// | Activities      | ✓        | ✓         |            |             | ✓         | ✓          |
+/// | GO activities   | ✓        | ✓         |            |             | ✓         | ✓          |
 /// | Flows           |          |           | ✓          | ✓           |           |            |
-/// | Courses         |          |           |            |             | ✓         | ✓          |
+/// | PRO activities  |          |           |            |             | ✓         | ✓          |
 /// | Schedule        |          |           | ✓          |             |           |            |
 /// | Calendar        |          |           |            | ✓           |           | ✓          |
 /// | Purchasing      | ✓        | ✓         | ✓          | ✓           | ✓         | ✓          |
@@ -77,7 +77,7 @@ sealed class AccountType {
 
 /// **Go** — Entry-level facility profile.
 ///
-/// Basic: activities + purchasing.
+/// Basic: GO activities + purchasing.
 /// Active: adds online payment.
 final class GoAccount extends AccountType {
   const GoAccount();
@@ -87,7 +87,7 @@ final class GoAccount extends AccountType {
 
   @override
   Set<FacilityFeature> get _basicFeatures => const {
-    FacilityFeature.activities,
+    FacilityFeature.goActivities,
     FacilityFeature.purchasing,
   };
 
@@ -141,7 +141,7 @@ final class FlowAccount extends AccountType {
 
 /// **Pro** — Full-featured facility profile.
 ///
-/// Basic: activities + courses + purchasing.
+/// Basic: GO activities + PRO activities + purchasing.
 /// Active: adds calendar and online payment.
 final class ProAccount extends AccountType {
   const ProAccount();
@@ -151,8 +151,8 @@ final class ProAccount extends AccountType {
 
   @override
   Set<FacilityFeature> get _basicFeatures => const {
-    FacilityFeature.activities,
-    FacilityFeature.courses,
+    FacilityFeature.goActivities,
+    FacilityFeature.proActivities,
     FacilityFeature.purchasing,
   };
 

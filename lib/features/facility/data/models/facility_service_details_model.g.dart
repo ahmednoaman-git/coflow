@@ -68,6 +68,18 @@ FacilityServiceDetailsModel _$FacilityServiceDetailsModelFromJson(
                 .toList() ??
             [],
       ),
+      otherInstructors: $checkedConvert(
+        'other_instructors',
+        (v) =>
+            (v as List<dynamic>?)
+                ?.map(
+                  (e) => FacilityServiceInstructorModel.fromJson(
+                    e as Map<String, dynamic>,
+                  ),
+                )
+                .toList() ??
+            [],
+      ),
       images: $checkedConvert(
         'images',
         (v) =>
@@ -83,7 +95,10 @@ FacilityServiceDetailsModel _$FacilityServiceDetailsModelFromJson(
     );
     return val;
   },
-  fieldKeyMap: const {'durationList': 'duration_list'},
+  fieldKeyMap: const {
+    'durationList': 'duration_list',
+    'otherInstructors': 'other_instructors',
+  },
 );
 
 Map<String, dynamic> _$FacilityServiceDetailsModelToJson(
@@ -101,6 +116,7 @@ Map<String, dynamic> _$FacilityServiceDetailsModelToJson(
   'tickets': instance.tickets,
   'locations': instance.locations,
   'instructors': instance.instructors,
+  'other_instructors': instance.otherInstructors,
   'images': instance.images,
 };
 
@@ -169,18 +185,24 @@ FacilityServiceInstructorModel _$FacilityServiceInstructorModelFromJson(
   ($checkedConvert) {
     final val = FacilityServiceInstructorModel(
       id: $checkedConvert('id', (v) => (v as num).toInt()),
-      firstName: $checkedConvert('first_name', (v) => v as String),
-      lastName: $checkedConvert('last_name', (v) => v as String),
+      fullName: $checkedConvert('full_name', (v) => v as String?),
+      firstName: $checkedConvert('first_name', (v) => v as String?),
+      lastName: $checkedConvert('last_name', (v) => v as String?),
     );
     return val;
   },
-  fieldKeyMap: const {'firstName': 'first_name', 'lastName': 'last_name'},
+  fieldKeyMap: const {
+    'fullName': 'full_name',
+    'firstName': 'first_name',
+    'lastName': 'last_name',
+  },
 );
 
 Map<String, dynamic> _$FacilityServiceInstructorModelToJson(
   FacilityServiceInstructorModel instance,
 ) => <String, dynamic>{
   'id': instance.id,
+  'full_name': instance.fullName,
   'first_name': instance.firstName,
   'last_name': instance.lastName,
 };

@@ -279,7 +279,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facilityDetails_flowsTab => 'Flows';
 
   @override
-  String get facilityDetails_coursesTab => 'Courses';
+  String get facilityDetails_goSegment => 'GO';
+
+  @override
+  String get facilityDetails_proSegment => 'PRO';
 
   @override
   String get facilityDetails_pricingTab => 'Pricing';
@@ -455,7 +458,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facilityDetails_noFlows => 'No flows available yet';
 
   @override
-  String get facilityDetails_noCourses => 'No courses available yet';
+  String get facilityDetails_noProActivities => 'No PRO activities available yet';
 
   @override
   String facilityDetails_folderTitle(String name, int count) {
@@ -551,18 +554,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String facilitySchedule_courseCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Courses',
-      one: '1 Course',
-      zero: 'No Courses',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get facilitySchedule_ladiesOnly => 'Ladies Only';
 
   @override
@@ -572,7 +563,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get facilitySchedule_noActivities => 'No activities scheduled on this day';
 
   @override
-  String get facilitySchedule_noCourses => 'No courses scheduled on this day';
+  String get facilitySchedule_noProActivities => 'No PRO activities scheduled on this day';
 
   @override
   String facilitySchedule_waitingCount(int count) {
@@ -826,7 +817,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get search_typeFlow => 'Flow';
 
   @override
-  String get search_typeCourse => 'Course';
+  String get search_typeProActivity => 'PRO Activity';
 
   @override
   String get search_noResults => 'No results found';
@@ -870,6 +861,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get facilityDetails_saveFailed => 'Couldn\'t update your saved profiles';
+
+  @override
+  String facilityDetails_shareMessage(String name) {
+    return 'Check out $name on Coflow';
+  }
+
+  @override
+  String get facilityDetails_shareMessageUnnamed => 'Check out this place on Coflow';
 
   @override
   String get facilityDetails_trackingOn => 'You\'ll get this facility\'s updates';
@@ -1174,6 +1173,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get preferences_title => 'Preferences';
 
   @override
+  String get preferences_heroTitle => 'What moves you?';
+
+  @override
   String get preferences_subtitle =>
       'Pick the activities you\'re into, and we\'ll use them to tailor what you see.';
 
@@ -1193,6 +1195,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get preferences_pickAtLeastOne => 'Pick at least one activity to save.';
+
+  @override
+  String get preferences_recenter => 'Back to the middle';
 
   @override
   String get notifications_title => 'Notifications';

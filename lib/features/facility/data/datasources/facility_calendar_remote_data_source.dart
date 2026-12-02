@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 
 import '../../domain/dtos/dtos.dart';
 import '../../domain/entities/entities.dart';
+import '../../domain/enums/enums.dart';
 import '../mappers/mappers.dart';
 import '../models/models.dart';
 
@@ -33,7 +34,7 @@ class FacilityCalendarRemoteDataSource {
             'from': DateFormat('yyyy-MM-dd').format(dto.startDate),
             'to': DateFormat('yyyy-MM-dd').format(dto.endDate),
             'facility_id': dto.facilityId,
-            'type': dto.type.queryParam,
+            'type': dto.type.calendarParam,
           }),
         );
         final rows = FacilityCalendarPayloadMapper.calendarRows(response.data);
@@ -41,9 +42,11 @@ class FacilityCalendarRemoteDataSource {
           sessions: rows
               .where((row) {
                 final service = row['service'];
-                final type = service is Map ? service['type'] : null;
+                final rawType = service is Map ? service['type'] : null;
                 // The server currently ignores the type filter for some facilities.
-                return row['status'] != 'private' && (type == null || type == dto.type.queryParam);
+                // Services may report the new (go/pro) or old (activity/course) name.
+                final type = FacilityServiceType.fromApi(rawType?.toString());
+                return row['status'] != 'private' && (rawType == null || type == dto.type);
               })
               .map(FacilityCalendarPayloadMapper.session)
               .where(

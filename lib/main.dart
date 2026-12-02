@@ -27,6 +27,10 @@ Future<void> main() async {
   // Configure dependency injection
   await configureDependencies();
 
+  // Before the first frame, so the link the app was launched from is caught.
+  // It waits in the service until the signed-in shell opens it.
+  getIt<DeepLinkService>().start();
+
   runApp(const MainApp());
 }
 

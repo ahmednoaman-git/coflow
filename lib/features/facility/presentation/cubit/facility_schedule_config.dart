@@ -20,7 +20,7 @@ class FacilityScheduleConfig {
   ///
   /// - Flow basic → Schedule: one recurring week, day strip only, no capacity.
   /// - Flow premium → Calendar: month navigator + capacity.
-  /// - Pro → Calendar with an Activities/Courses toggle.
+  /// - Pro → Calendar with a GO/PRO toggle.
   factory FacilityScheduleConfig.forFacility(CollapsedFacilityEntity facility) {
     final features = facility.accountType.features(facility.subscriptionStatus);
     final isCalendar = features.contains(FacilityFeature.calendar);
@@ -31,8 +31,8 @@ class FacilityScheduleConfig {
       showsCapacity: isCalendar,
       serviceTypes: [
         if (features.contains(FacilityFeature.flows)) FacilityServiceType.flow,
-        if (features.contains(FacilityFeature.activities)) FacilityServiceType.activity,
-        if (features.contains(FacilityFeature.courses)) FacilityServiceType.course,
+        if (features.contains(FacilityFeature.goActivities)) FacilityServiceType.go,
+        if (features.contains(FacilityFeature.proActivities)) FacilityServiceType.pro,
       ],
     );
   }
@@ -53,11 +53,11 @@ class FacilityScheduleConfig {
   final bool showsCapacity;
 
   /// Listing types this facility schedules, in tab order. More than one
-  /// renders the Activities/Courses toggle.
+  /// renders the GO/PRO toggle.
   final List<FacilityServiceType> serviceTypes;
 
   bool get showsTypeToggle => serviceTypes.length > 1;
 
   FacilityServiceType get initialType =>
-      serviceTypes.isEmpty ? FacilityServiceType.activity : serviceTypes.first;
+      serviceTypes.isEmpty ? FacilityServiceType.go : serviceTypes.first;
 }

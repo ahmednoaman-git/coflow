@@ -90,26 +90,31 @@ class _ScheduleTabBody extends StatelessWidget {
                     sessionCount: state.selectedDaySessions.length,
                   ),
                   Divider(height: 1, color: context.colors.strokePrimary),
-                  AsyncHandler<
-                    FacilityScheduleCubit,
-                    FacilityScheduleState,
-                    FacilityScheduleEntity
-                  >(
-                    requestManagerGetter: (cubit) => cubit.scheduleManager,
-                    skeletonBuilder: (context) => const CalendarTimelineSkeleton(),
-                    onRetry: (cubit) => cubit.refresh(),
-                    successBuilder: (context, schedule) {
-                      final sessions = schedule.sessionsOn(state.selectedDay);
+                  // Fades when the session-type toggle switches what's listed.
+                  FadeSwitcher(
+                    value: state.selectedType,
+                    child:
+                        AsyncHandler<
+                          FacilityScheduleCubit,
+                          FacilityScheduleState,
+                          FacilityScheduleEntity
+                        >(
+                          requestManagerGetter: (cubit) => cubit.scheduleManager,
+                          skeletonBuilder: (context) => const CalendarTimelineSkeleton(),
+                          onRetry: (cubit) => cubit.refresh(),
+                          successBuilder: (context, schedule) {
+                            final sessions = schedule.sessionsOn(state.selectedDay);
 
-                      if (sessions.isEmpty) {
-                        return ScheduleEmptyState(type: state.selectedType);
-                      }
+                            if (sessions.isEmpty) {
+                              return ScheduleEmptyState(type: state.selectedType);
+                            }
 
-                      return SessionTimeline(
-                        sessions: sessions,
-                        showsCapacity: config.showsCapacity,
-                      );
-                    },
+                            return SessionTimeline(
+                              sessions: sessions,
+                              showsCapacity: config.showsCapacity,
+                            );
+                          },
+                        ),
                   ),
                 ],
               ),

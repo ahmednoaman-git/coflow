@@ -164,7 +164,7 @@ class _Bone extends LeafRenderObjectWidget {
     shape: shape,
     colors: _boneColors(context, tone),
     sweep: Skeleton.maybeOf(context),
-    screenWidth: MediaQuery.sizeOf(context).width,
+    screenSize: MediaQuery.sizeOf(context),
     textDirection: Directionality.of(context),
   );
 
@@ -175,7 +175,7 @@ class _Bone extends LeafRenderObjectWidget {
     ..shape = shape
     ..colors = _boneColors(context, tone)
     ..sweep = Skeleton.maybeOf(context)
-    ..screenWidth = MediaQuery.sizeOf(context).width
+    ..screenSize = MediaQuery.sizeOf(context)
     ..textDirection = Directionality.of(context);
 }
 
@@ -193,6 +193,9 @@ _BoneColors _boneColors(BuildContext context, SkeletonTone tone) {
   return (fill: fill, highlight: Color.lerp(fill, colors.backgroundWhite, 0.6)!);
 }
 
+/// How far the band leans: it shifts this many pixels sideways per pixel down.
+const _slant = 0.35;
+
 class _RenderBone extends RenderBox {
   _RenderBone({
     double? width,
@@ -200,14 +203,14 @@ class _RenderBone extends RenderBox {
     required ShapeBorder shape,
     required _BoneColors colors,
     required Animation<double>? sweep,
-    required double screenWidth,
+    required Size screenSize,
     required TextDirection textDirection,
   }) : _width = width,
        _height = height,
        _shape = shape,
        _colors = colors,
        _sweep = sweep,
-       _screenWidth = screenWidth,
+       _screenSize = screenSize,
        _textDirection = textDirection;
 
   double? _width;
@@ -247,10 +250,10 @@ class _RenderBone extends RenderBox {
     markNeedsPaint();
   }
 
-  double _screenWidth;
-  set screenWidth(double value) {
-    if (value == _screenWidth) return;
-    _screenWidth = value;
+  Size _screenSize;
+  set screenSize(Size value) {
+    if (value == _screenSize) return;
+    _screenSize = value;
     markNeedsPaint();
   }
 
@@ -292,12 +295,25 @@ class _RenderBone extends RenderBox {
     if (_sweep case final sweep?) {
       // The band runs across the whole screen, not this bone, so every bone
       // is lit by the same band as it passes.
+      //
+      // The band is tilted, so lower down the screen it trails further
+      // behind: at height y its centre sits [_slant] * y left of [centre].
+      // Sweep [centre] far enough that the band is fully off screen at both
+      // ends of the loop at every height — from just left of the top-left
+      // corner to just right of the bottom-right — so the wrap from 1 back
+      // to 0 happens while nothing is lit, and the loop is seamless.
       const band = 120.0;
+      // Horizontal half-width of the band once tilted.
+      const halfWidth = band * (1 + _slant * _slant);
       final progress = _textDirection == .rtl ? 1 - sweep.value : sweep.value;
-      final centre = ui.lerpDouble(-band, _screenWidth + band, progress)!;
+      final centre = ui.lerpDouble(
+        -halfWidth,
+        _screenSize.width + _slant * _screenSize.height + halfWidth,
+        progress,
+      )!;
       // Screen coordinates to this layer's.
       final shift = offset - localToGlobal(Offset.zero);
-      const tilt = Offset(0, band * 0.35);
+      const tilt = Offset(0, band * _slant);
       paint.shader = ui.Gradient.linear(
         Offset(centre - band, 0) - tilt + shift,
         Offset(centre + band, 0) + tilt + shift,

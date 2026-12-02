@@ -15,8 +15,8 @@ class ScheduleEmptyState extends StatelessWidget {
 
     final message = switch (type) {
       FacilityServiceType.flow => l10n.facilitySchedule_noFlows,
-      FacilityServiceType.activity => l10n.facilitySchedule_noActivities,
-      FacilityServiceType.course => l10n.facilitySchedule_noCourses,
+      FacilityServiceType.go => l10n.facilitySchedule_noActivities,
+      FacilityServiceType.pro => l10n.facilitySchedule_noProActivities,
     };
 
     return Padding(
