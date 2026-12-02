@@ -1,7 +1,7 @@
 name: coflow_users_v2
 description: "A new Flutter project."
 publish_to: 'none'
-version: 0.1.0
+version: 1.0.0+2
 
 environment:
   sdk: ^3.10.0
@@ -31,7 +31,7 @@ dependencies:
   injectable: ^2.5.0
   intl: ^0.20.2
   json_annotation: ^4.9.0
-  lucide_icons_flutter: ^3.1.5
+  lucide_icons_flutter: ^4.0.5
   path_provider: ^2.1.4
   pie_menu: ^3.3.2
   pretty_dio_logger: ^1.4.0
@@ -39,7 +39,7 @@ dependencies:
   sealed_countries: ^2.8.0
   shared_preferences: ^2.3.3
   sliver_tools: ^0.2.12
-  solar_icons: ^0.0.5
+  solar_icons: ^0.2.0
   animated_read_more_text: ^0.0.6
   flutter_map: ^8.2.2
   latlong2: ^0.9.1
@@ -55,6 +55,8 @@ dev_dependencies:
   flutter_gen_runner: ^5.7.0
   auto_route_generator: ^10.2.5
   injectable_generator: ^2.6.2
+  flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.4.8
 
 flutter_gen:
   output: lib/core/gen/
@@ -85,3 +87,22 @@ flutter:
         # Bold - w700
         - asset: assets/fonts/circular_std/CircularStd-Bold.ttf
           weight: 700
+
+flutter_launcher_icons:
+  image_path: "assets/launcher/app_icon.png"
+  ios: true
+  remove_alpha_ios: true
+  android: "launcher_icon"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/launcher/icon_foreground.png"
+  min_sdk_android: 21
+
+flutter_native_splash:
+  color: "#FFFFFF"
+  image: "assets/launcher/splash_logo.png"
+  android_12:
+    color: "#FFFFFF"
+    image: "assets/launcher/splash_android12.png"
+  ios: true
+  android: true
+  web: false
