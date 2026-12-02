@@ -80,7 +80,7 @@ class MainApp extends StatelessWidget {
             // Theme
             theme: AppTheme.light,
             darkTheme: AppTheme.dark,
-            themeMode: ThemeMode.system,
+            themeMode: ThemeMode.light, // Locked to light mode for now; switch back to ThemeMode.system to follow the device.
             // Routing
             routerDelegate: appRouter.delegate(),
             routeInformationParser: appRouter.defaultRouteParser(),
