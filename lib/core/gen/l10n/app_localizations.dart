@@ -2187,6 +2187,12 @@ abstract class AppLocalizations {
   /// **'Preferences'**
   String get preferences_title;
 
+  /// No description provided for @preferences_heroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What moves you?'**
+  String get preferences_heroTitle;
+
   /// No description provided for @preferences_subtitle.
   ///
   /// In en, this message translates to:
@@ -2222,6 +2228,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pick at least one activity to save.'**
   String get preferences_pickAtLeastOne;
+
+  /// No description provided for @preferences_recenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the middle'**
+  String get preferences_recenter;
 
   /// No description provided for @notifications_title.
   ///

@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'components/activity_preferences_body.dart';
+import 'components/preferences_compass_body.dart';
 import 'cubit/activity_preferences_cubit.dart';
 import 'cubit/activity_preferences_state.dart';
 
@@ -16,8 +16,11 @@ class ActivityPreferencesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
+      // The mesh runs under the status bar, light in the light theme.
+      value: isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
       child: BlocProvider(
         create: (_) => getIt<ActivityPreferencesCubit>(),
         child: BlocListener<ActivityPreferencesCubit, ActivityPreferencesState>(
@@ -25,11 +28,7 @@ class ActivityPreferencesScreen extends StatelessWidget {
           listenWhen: (previous, current) =>
               !previous.saveRequest.isSuccess && current.saveRequest.isSuccess,
           listener: (context, _) => context.read<ProfileCubit>().profileManager.refresh(),
-          child: Scaffold(
-            backgroundColor: context.colors.backgroundTwo,
-            appBar: BrandedAppBar(title: context.l10n.preferences_title, showBackButton: true),
-            body: const ActivityPreferencesBody(),
-          ),
+          child: const PreferencesCompassBody(),
         ),
       ),
     );

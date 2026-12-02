@@ -1187,6 +1187,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get preferences_title => 'التفضيلات';
 
   @override
+  String get preferences_heroTitle => 'ما الذي يحرّكك؟';
+
+  @override
   String get preferences_subtitle => 'اختر الأنشطة التي تهمك لنخصص لك ما تراه.';
 
   @override
@@ -1205,6 +1208,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get preferences_pickAtLeastOne => 'اختر نشاطًا واحدًا على الأقل للحفظ.';
+
+  @override
+  String get preferences_recenter => 'العودة إلى المنتصف';
 
   @override
   String get notifications_title => 'الإشعارات';

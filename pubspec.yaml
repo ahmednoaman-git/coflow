@@ -75,6 +75,9 @@ flutter:
     - assets/icons/
     - assets/svgs/
 
+  shaders:
+    - shaders/element_mesh.frag
+
   fonts:
     - family: CircularStd
       fonts:

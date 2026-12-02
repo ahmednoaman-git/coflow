@@ -1173,6 +1173,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get preferences_title => 'Preferences';
 
   @override
+  String get preferences_heroTitle => 'What moves you?';
+
+  @override
   String get preferences_subtitle =>
       'Pick the activities you\'re into, and we\'ll use them to tailor what you see.';
 
@@ -1192,6 +1195,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get preferences_pickAtLeastOne => 'Pick at least one activity to save.';
+
+  @override
+  String get preferences_recenter => 'Back to the middle';
 
   @override
   String get notifications_title => 'Notifications';
