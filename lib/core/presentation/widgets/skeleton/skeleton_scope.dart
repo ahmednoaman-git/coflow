@@ -20,7 +20,7 @@ class Skeleton extends StatefulWidget {
   final Widget child;
 
   /// One pass of the sweep across the screen.
-  static const Duration period = Duration(milliseconds: 1500);
+  static const Duration period = Duration(milliseconds: 2000);
 
   /// The sweep's progress, or null outside a [Skeleton] or when motion is off.
   static Animation<double>? maybeOf(BuildContext context) =>

@@ -615,11 +615,17 @@ abstract class AppLocalizations {
   /// **'Flows'**
   String get facilityDetails_flowsTab;
 
-  /// No description provided for @facilityDetails_coursesTab.
+  /// No description provided for @facilityDetails_goSegment.
   ///
   /// In en, this message translates to:
-  /// **'Courses'**
-  String get facilityDetails_coursesTab;
+  /// **'GO'**
+  String get facilityDetails_goSegment;
+
+  /// No description provided for @facilityDetails_proSegment.
+  ///
+  /// In en, this message translates to:
+  /// **'PRO'**
+  String get facilityDetails_proSegment;
 
   /// No description provided for @facilityDetails_pricingTab.
   ///
@@ -951,11 +957,11 @@ abstract class AppLocalizations {
   /// **'No flows available yet'**
   String get facilityDetails_noFlows;
 
-  /// No description provided for @facilityDetails_noCourses.
+  /// No description provided for @facilityDetails_noProActivities.
   ///
   /// In en, this message translates to:
-  /// **'No courses available yet'**
-  String get facilityDetails_noCourses;
+  /// **'No PRO activities available yet'**
+  String get facilityDetails_noProActivities;
 
   /// No description provided for @facilityDetails_folderTitle.
   ///
@@ -1089,12 +1095,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{No Activities} =1{1 Activity} other{{count} Activities}}'**
   String facilitySchedule_activityCount(int count);
 
-  /// No description provided for @facilitySchedule_courseCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No Courses} =1{1 Course} other{{count} Courses}}'**
-  String facilitySchedule_courseCount(int count);
-
   /// No description provided for @facilitySchedule_ladiesOnly.
   ///
   /// In en, this message translates to:
@@ -1113,11 +1113,11 @@ abstract class AppLocalizations {
   /// **'No activities scheduled on this day'**
   String get facilitySchedule_noActivities;
 
-  /// No description provided for @facilitySchedule_noCourses.
+  /// No description provided for @facilitySchedule_noProActivities.
   ///
   /// In en, this message translates to:
-  /// **'No courses scheduled on this day'**
-  String get facilitySchedule_noCourses;
+  /// **'No PRO activities scheduled on this day'**
+  String get facilitySchedule_noProActivities;
 
   /// No description provided for @facilitySchedule_waitingCount.
   ///
@@ -1521,11 +1521,11 @@ abstract class AppLocalizations {
   /// **'Flow'**
   String get search_typeFlow;
 
-  /// No description provided for @search_typeCourse.
+  /// No description provided for @search_typeProActivity.
   ///
   /// In en, this message translates to:
-  /// **'Course'**
-  String get search_typeCourse;
+  /// **'PRO Activity'**
+  String get search_typeProActivity;
 
   /// No description provided for @search_noResults.
   ///
@@ -1610,6 +1610,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t update your saved profiles'**
   String get facilityDetails_saveFailed;
+
+  /// Text shared with a facility's link, above the URL.
+  ///
+  /// In en, this message translates to:
+  /// **'Check out {name} on Coflow'**
+  String facilityDetails_shareMessage(String name);
+
+  /// Text shared with a facility's link while its name is still loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Check out this place on Coflow'**
+  String get facilityDetails_shareMessageUnnamed;
 
   /// No description provided for @facilityDetails_trackingOn.
   ///
@@ -2024,6 +2036,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No nationalities found'**
   String get accountInfo_noNationalitiesFound;
+
+  /// No description provided for @appFaq_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers to the questions customers ask us most.'**
+  String get appFaq_subtitle;
+
+  /// No description provided for @appFaq_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No questions yet'**
+  String get appFaq_empty;
+
+  /// No description provided for @appFaq_emptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t find what you need? Send us a support request.'**
+  String get appFaq_emptyHint;
+
+  /// No description provided for @legal_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'This document isn\'t available yet'**
+  String get legal_empty;
+
+  /// No description provided for @support_requestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request #{id}'**
+  String support_requestTitle(int id);
+
+  /// No description provided for @support_statusNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get support_statusNew;
+
+  /// No description provided for @support_statusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get support_statusPending;
+
+  /// No description provided for @support_statusResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolved'**
+  String get support_statusResolved;
+
+  /// No description provided for @support_issue.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue'**
+  String get support_issue;
+
+  /// No description provided for @support_image.
+  ///
+  /// In en, this message translates to:
+  /// **'Image'**
+  String get support_image;
+
+  /// No description provided for @support_adminNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin Note'**
+  String get support_adminNote;
+
+  /// No description provided for @support_noReplyYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No reply yet. We\'ll get back to you soon.'**
+  String get support_noReplyYet;
+
+  /// No description provided for @support_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No support requests yet'**
+  String get support_empty;
+
+  /// No description provided for @support_emptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'If something doesn\'t look right, let us know and we\'ll look into it.'**
+  String get support_emptyHint;
+
+  /// No description provided for @support_newRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Support Request'**
+  String get support_newRequest;
+
+  /// No description provided for @support_createTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something doesn\'t look right?'**
+  String get support_createTitle;
+
+  /// No description provided for @support_createSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Let us know & we\'ll look into it right away!'**
+  String get support_createSubtitle;
+
+  /// No description provided for @support_issueHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Issue Description'**
+  String get support_issueHint;
+
+  /// No description provided for @support_issueRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the issue'**
+  String get support_issueRequired;
+
+  /// No description provided for @support_issueTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a little more detail (at least {count} characters)'**
+  String support_issueTooShort(int count);
+
+  /// No description provided for @support_uploadImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload Image'**
+  String get support_uploadImage;
+
+  /// No description provided for @support_optional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get support_optional;
+
+  /// No description provided for @support_submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Request'**
+  String get support_submit;
+
+  /// No description provided for @support_created.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request was sent'**
+  String get support_created;
+
+  /// No description provided for @preferences_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get preferences_title;
+
+  /// No description provided for @preferences_heroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What moves you?'**
+  String get preferences_heroTitle;
+
+  /// No description provided for @preferences_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the activities you\'re into, and we\'ll use them to tailor what you see.'**
+  String get preferences_subtitle;
+
+  /// No description provided for @preferences_pickedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} picked'**
+  String preferences_pickedCount(int count);
+
+  /// No description provided for @preferences_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No activities to pick from yet'**
+  String get preferences_empty;
+
+  /// No description provided for @preferences_save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get preferences_save;
+
+  /// No description provided for @preferences_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your preferences were saved'**
+  String get preferences_saved;
+
+  /// No description provided for @preferences_pickAtLeastOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at least one activity to save.'**
+  String get preferences_pickAtLeastOne;
+
+  /// No description provided for @preferences_recenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the middle'**
+  String get preferences_recenter;
+
+  /// No description provided for @notifications_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifications_title;
+
+  /// No description provided for @notifications_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet'**
+  String get notifications_empty;
+
+  /// No description provided for @notifications_emptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates about your bookings and the places you follow will show up here.'**
+  String get notifications_emptyHint;
+
+  /// No description provided for @deleteAccount_action.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccount_action;
+
+  /// No description provided for @deleteAccount_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get deleteAccount_title;
+
+  /// No description provided for @deleteAccount_body.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes your Coflow account. Your profile, saved places, bookings, purchases and gifts will be gone, and this can\'t be undone.'**
+  String get deleteAccount_body;
+
+  /// No description provided for @deleteAccount_understand.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand that this can\'t be undone'**
+  String get deleteAccount_understand;
+
+  /// No description provided for @deleteAccount_confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteAccount_confirm;
+
+  /// No description provided for @deleteAccount_done.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was deleted'**
+  String get deleteAccount_done;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

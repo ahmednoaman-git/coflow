@@ -52,7 +52,7 @@ const _calendarConfig = FacilityScheduleConfig(
   isCalendar: true,
   showsMonthNavigator: true,
   showsCapacity: true,
-  serviceTypes: [FacilityServiceType.activity, FacilityServiceType.course],
+  serviceTypes: [FacilityServiceType.go, FacilityServiceType.pro],
 );
 
 ({FacilityScheduleCubit cubit, _RecordingRepository repository}) _build(
@@ -81,7 +81,7 @@ void main() {
       expect(cubit.state.windowEnd, DateTime(now.year, now.month + 1, 0));
       expect(cubit.state.canShowPreviousMonth, isFalse);
       expect(repository.requests, hasLength(1));
-      expect(repository.requests.single.type, FacilityServiceType.activity);
+      expect(repository.requests.single.type, FacilityServiceType.go);
     });
 
     test('stepping back from the current month is a no-op', () async {
@@ -176,12 +176,12 @@ void main() {
       final (:cubit, :repository) = _build(_calendarConfig);
       await Future<void>.delayed(Duration.zero);
 
-      cubit.selectType(FacilityServiceType.course);
+      cubit.selectType(FacilityServiceType.pro);
       await Future<void>.delayed(Duration.zero);
 
-      expect(cubit.state.selectedType, FacilityServiceType.course);
+      expect(cubit.state.selectedType, FacilityServiceType.pro);
       expect(repository.requests, hasLength(2));
-      expect(repository.requests.last.type, FacilityServiceType.course);
+      expect(repository.requests.last.type, FacilityServiceType.pro);
       expect(repository.requests.last.start, repository.requests.first.start);
     });
 

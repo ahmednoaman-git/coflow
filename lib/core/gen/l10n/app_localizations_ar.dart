@@ -278,7 +278,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get facilityDetails_flowsTab => 'التدفقات';
 
   @override
-  String get facilityDetails_coursesTab => 'الدورات';
+  String get facilityDetails_goSegment => 'GO';
+
+  @override
+  String get facilityDetails_proSegment => 'PRO';
 
   @override
   String get facilityDetails_pricingTab => 'الأسعار';
@@ -454,7 +457,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get facilityDetails_noFlows => 'لا توجد تدفقات متاحة حاليًا';
 
   @override
-  String get facilityDetails_noCourses => 'لا توجد دورات متاحة حاليًا';
+  String get facilityDetails_noProActivities => 'لا توجد أنشطة PRO متاحة حاليًا';
 
   @override
   String facilityDetails_folderTitle(String name, int count) {
@@ -556,21 +559,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String facilitySchedule_courseCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count دورة',
-      many: '$count دورة',
-      few: '$count دورات',
-      two: 'دورتان',
-      one: 'دورة واحدة',
-      zero: 'لا توجد دورات',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get facilitySchedule_ladiesOnly => 'للسيدات فقط';
 
   @override
@@ -580,7 +568,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get facilitySchedule_noActivities => 'لا توجد أنشطة في هذا اليوم';
 
   @override
-  String get facilitySchedule_noCourses => 'لا توجد دورات في هذا اليوم';
+  String get facilitySchedule_noProActivities => 'لا توجد أنشطة PRO في هذا اليوم';
 
   @override
   String facilitySchedule_waitingCount(int count) {
@@ -845,7 +833,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get search_typeFlow => 'تدفق';
 
   @override
-  String get search_typeCourse => 'دورة';
+  String get search_typeProActivity => 'نشاط PRO';
 
   @override
   String get search_noResults => 'لا توجد نتائج';
@@ -888,6 +876,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get facilityDetails_saveFailed => 'تعذّر تحديث ملفاتك المحفوظة';
+
+  @override
+  String facilityDetails_shareMessage(String name) {
+    return 'اكتشف $name على Coflow';
+  }
+
+  @override
+  String get facilityDetails_shareMessageUnnamed => 'اكتشف هذا المكان على Coflow';
 
   @override
   String get facilityDetails_trackingOn => 'سيصلك كل جديد من هذه المنشأة';
@@ -1110,4 +1106,138 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get accountInfo_noNationalitiesFound => 'لا توجد جنسيات مطابقة';
+
+  @override
+  String get appFaq_subtitle => 'إجابات على أكثر الأسئلة التي يطرحها علينا العملاء.';
+
+  @override
+  String get appFaq_empty => 'لا توجد أسئلة بعد';
+
+  @override
+  String get appFaq_emptyHint => 'لم تجد ما تبحث عنه؟ أرسل لنا طلب دعم.';
+
+  @override
+  String get legal_empty => 'هذا المستند غير متاح بعد';
+
+  @override
+  String support_requestTitle(int id) {
+    return 'طلب رقم $id';
+  }
+
+  @override
+  String get support_statusNew => 'جديد';
+
+  @override
+  String get support_statusPending => 'قيد المراجعة';
+
+  @override
+  String get support_statusResolved => 'تم الحل';
+
+  @override
+  String get support_issue => 'المشكلة';
+
+  @override
+  String get support_image => 'الصورة';
+
+  @override
+  String get support_adminNote => 'ملاحظة الإدارة';
+
+  @override
+  String get support_noReplyYet => 'لا يوجد رد بعد. سنتواصل معك قريبًا.';
+
+  @override
+  String get support_empty => 'لا توجد طلبات دعم بعد';
+
+  @override
+  String get support_emptyHint => 'إذا لاحظت أي خطأ، أخبرنا وسنتابعه.';
+
+  @override
+  String get support_newRequest => 'طلب دعم';
+
+  @override
+  String get support_createTitle => 'هل هناك شيء غير صحيح؟';
+
+  @override
+  String get support_createSubtitle => 'أخبرنا وسنتابعه على الفور!';
+
+  @override
+  String get support_issueHint => 'وصف المشكلة';
+
+  @override
+  String get support_issueRequired => 'صف المشكلة';
+
+  @override
+  String support_issueTooShort(int count) {
+    return 'أضف مزيدًا من التفاصيل (على الأقل $count أحرف)';
+  }
+
+  @override
+  String get support_uploadImage => 'رفع صورة';
+
+  @override
+  String get support_optional => 'اختياري';
+
+  @override
+  String get support_submit => 'إرسال الطلب';
+
+  @override
+  String get support_created => 'تم إرسال طلبك';
+
+  @override
+  String get preferences_title => 'التفضيلات';
+
+  @override
+  String get preferences_heroTitle => 'ما الذي يحرّكك؟';
+
+  @override
+  String get preferences_subtitle => 'اختر الأنشطة التي تهمك لنخصص لك ما تراه.';
+
+  @override
+  String preferences_pickedCount(int count) {
+    return '$count مختارة';
+  }
+
+  @override
+  String get preferences_empty => 'لا توجد أنشطة للاختيار بعد';
+
+  @override
+  String get preferences_save => 'حفظ';
+
+  @override
+  String get preferences_saved => 'تم حفظ تفضيلاتك';
+
+  @override
+  String get preferences_pickAtLeastOne => 'اختر نشاطًا واحدًا على الأقل للحفظ.';
+
+  @override
+  String get preferences_recenter => 'العودة إلى المنتصف';
+
+  @override
+  String get notifications_title => 'الإشعارات';
+
+  @override
+  String get notifications_empty => 'لا توجد إشعارات بعد';
+
+  @override
+  String get notifications_emptyHint =>
+      'ستظهر هنا التحديثات الخاصة بحجوزاتك والأماكن التي تتابعها.';
+
+  @override
+  String get deleteAccount_action => 'حذف الحساب';
+
+  @override
+  String get deleteAccount_title => 'حذف حسابك؟';
+
+  @override
+  String get deleteAccount_body =>
+      'سيؤدي هذا إلى حذف حسابك على Coflow نهائيًا. ستفقد ملفك الشخصي والأماكن المحفوظة والحجوزات والمشتريات والهدايا، ولا يمكن التراجع عن ذلك.';
+
+  @override
+  String get deleteAccount_understand => 'أفهم أنه لا يمكن التراجع عن ذلك';
+
+  @override
+  String get deleteAccount_confirm => 'حذف';
+
+  @override
+  String get deleteAccount_done => 'تم حذف حسابك';
 }

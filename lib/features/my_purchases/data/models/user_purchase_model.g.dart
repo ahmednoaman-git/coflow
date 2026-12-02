@@ -43,7 +43,8 @@ UserPurchaseModel _$UserPurchaseModelFromJson(
         (v) =>
             (v as List<dynamic>?)
                 ?.map(
-                  (e) => PurchasedTicketModel.fromJson(e as Map<String, dynamic>),
+                  (e) =>
+                      PurchasedTicketModel.fromJson(e as Map<String, dynamic>),
                 )
                 .toList() ??
             [],
@@ -53,7 +54,8 @@ UserPurchaseModel _$UserPurchaseModelFromJson(
         (v) =>
             (v as List<dynamic>?)
                 ?.map(
-                  (e) => PurchasedAddOnModel.fromJson(e as Map<String, dynamic>),
+                  (e) =>
+                      PurchasedAddOnModel.fromJson(e as Map<String, dynamic>),
                 )
                 .toList() ??
             [],
@@ -64,22 +66,29 @@ UserPurchaseModel _$UserPurchaseModelFromJson(
         (v) =>
             (v as List<dynamic>?)
                 ?.map(
-                  (e) => PurchasePaymentModel.fromJson(e as Map<String, dynamic>),
+                  (e) =>
+                      PurchasePaymentModel.fromJson(e as Map<String, dynamic>),
                 )
                 .toList() ??
             [],
       ),
       coupon: $checkedConvert(
         'coupon',
-        (v) => v == null ? null : GiftCouponModel.fromJson(v as Map<String, dynamic>),
+        (v) => v == null
+            ? null
+            : GiftCouponModel.fromJson(v as Map<String, dynamic>),
       ),
       relatedPurchase: $checkedConvert(
         'related_purchase',
-        (v) => v == null ? null : UserPurchaseModel.fromJson(v as Map<String, dynamic>),
+        (v) => v == null
+            ? null
+            : UserPurchaseModel.fromJson(v as Map<String, dynamic>),
       ),
       couponPurchase: $checkedConvert(
         'coupon_purchase',
-        (v) => v == null ? null : UserPurchaseModel.fromJson(v as Map<String, dynamic>),
+        (v) => v == null
+            ? null
+            : UserPurchaseModel.fromJson(v as Map<String, dynamic>),
       ),
     );
     return val;

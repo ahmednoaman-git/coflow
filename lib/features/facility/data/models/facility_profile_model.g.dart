@@ -235,6 +235,10 @@ FacilityProfileModel _$FacilityProfileModelFromJson(
       status: $checkedConvert('status', (v) => v as String?),
       statusMsg: $checkedConvert('status_msg', (v) => v as String?),
       views: $checkedConvert('views', (v) => (v as num?)?.toInt()),
+      activityLineId: $checkedConvert(
+        'activity_line_id',
+        (v) => (v as num?)?.toInt(),
+      ),
     );
     return val;
   },
@@ -248,5 +252,6 @@ FacilityProfileModel _$FacilityProfileModelFromJson(
     'paymentType': 'payment_type',
     'facilityType': 'facility_type',
     'statusMsg': 'status_msg',
+    'activityLineId': 'activity_line_id',
   },
 );

@@ -550,7 +550,8 @@ as String?,
 /// @nodoc
 mixin _$FacilityServiceInstructorEntity {
 
- int get id; String get firstName; String get lastName;
+ int get id; String get fullName;/// A Coflow instructor account, as opposed to a name the facility typed.
+ bool get isRegistered;
 /// Create a copy of FacilityServiceInstructorEntity
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -561,16 +562,16 @@ $FacilityServiceInstructorEntityCopyWith<FacilityServiceInstructorEntity> get co
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FacilityServiceInstructorEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FacilityServiceInstructorEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.isRegistered, isRegistered) || other.isRegistered == isRegistered));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,firstName,lastName);
+int get hashCode => Object.hash(runtimeType,id,fullName,isRegistered);
 
 @override
 String toString() {
-  return 'FacilityServiceInstructorEntity(id: $id, firstName: $firstName, lastName: $lastName)';
+  return 'FacilityServiceInstructorEntity(id: $id, fullName: $fullName, isRegistered: $isRegistered)';
 }
 
 
@@ -581,7 +582,7 @@ abstract mixin class $FacilityServiceInstructorEntityCopyWith<$Res>  {
   factory $FacilityServiceInstructorEntityCopyWith(FacilityServiceInstructorEntity value, $Res Function(FacilityServiceInstructorEntity) _then) = _$FacilityServiceInstructorEntityCopyWithImpl;
 @useResult
 $Res call({
- int id, String firstName, String lastName
+ int id, String fullName, bool isRegistered
 });
 
 
@@ -598,12 +599,12 @@ class _$FacilityServiceInstructorEntityCopyWithImpl<$Res>
 
 /// Create a copy of FacilityServiceInstructorEntity
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? firstName = null,Object? lastName = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? fullName = null,Object? isRegistered = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int,firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
-as String,lastName: null == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
-as String,
+as int,fullName: null == fullName ? _self.fullName : fullName // ignore: cast_nullable_to_non_nullable
+as String,isRegistered: null == isRegistered ? _self.isRegistered : isRegistered // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -688,10 +689,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String firstName,  String lastName)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String fullName,  bool isRegistered)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _FacilityServiceInstructorEntity() when $default != null:
-return $default(_that.id,_that.firstName,_that.lastName);case _:
+return $default(_that.id,_that.fullName,_that.isRegistered);case _:
   return orElse();
 
 }
@@ -709,10 +710,10 @@ return $default(_that.id,_that.firstName,_that.lastName);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String firstName,  String lastName)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String fullName,  bool isRegistered)  $default,) {final _that = this;
 switch (_that) {
 case _FacilityServiceInstructorEntity():
-return $default(_that.id,_that.firstName,_that.lastName);case _:
+return $default(_that.id,_that.fullName,_that.isRegistered);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -729,10 +730,10 @@ return $default(_that.id,_that.firstName,_that.lastName);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String firstName,  String lastName)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String fullName,  bool isRegistered)?  $default,) {final _that = this;
 switch (_that) {
 case _FacilityServiceInstructorEntity() when $default != null:
-return $default(_that.id,_that.firstName,_that.lastName);case _:
+return $default(_that.id,_that.fullName,_that.isRegistered);case _:
   return null;
 
 }
@@ -744,12 +745,13 @@ return $default(_that.id,_that.firstName,_that.lastName);case _:
 
 
 class _FacilityServiceInstructorEntity extends FacilityServiceInstructorEntity {
-  const _FacilityServiceInstructorEntity({required this.id, required this.firstName, required this.lastName}): super._();
+  const _FacilityServiceInstructorEntity({required this.id, required this.fullName, required this.isRegistered}): super._();
   
 
 @override final  int id;
-@override final  String firstName;
-@override final  String lastName;
+@override final  String fullName;
+/// A Coflow instructor account, as opposed to a name the facility typed.
+@override final  bool isRegistered;
 
 /// Create a copy of FacilityServiceInstructorEntity
 /// with the given fields replaced by the non-null parameter values.
@@ -761,16 +763,16 @@ _$FacilityServiceInstructorEntityCopyWith<_FacilityServiceInstructorEntity> get 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FacilityServiceInstructorEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FacilityServiceInstructorEntity&&(identical(other.id, id) || other.id == id)&&(identical(other.fullName, fullName) || other.fullName == fullName)&&(identical(other.isRegistered, isRegistered) || other.isRegistered == isRegistered));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,id,firstName,lastName);
+int get hashCode => Object.hash(runtimeType,id,fullName,isRegistered);
 
 @override
 String toString() {
-  return 'FacilityServiceInstructorEntity(id: $id, firstName: $firstName, lastName: $lastName)';
+  return 'FacilityServiceInstructorEntity(id: $id, fullName: $fullName, isRegistered: $isRegistered)';
 }
 
 
@@ -781,7 +783,7 @@ abstract mixin class _$FacilityServiceInstructorEntityCopyWith<$Res> implements 
   factory _$FacilityServiceInstructorEntityCopyWith(_FacilityServiceInstructorEntity value, $Res Function(_FacilityServiceInstructorEntity) _then) = __$FacilityServiceInstructorEntityCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String firstName, String lastName
+ int id, String fullName, bool isRegistered
 });
 
 
@@ -798,12 +800,12 @@ class __$FacilityServiceInstructorEntityCopyWithImpl<$Res>
 
 /// Create a copy of FacilityServiceInstructorEntity
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? firstName = null,Object? lastName = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? fullName = null,Object? isRegistered = null,}) {
   return _then(_FacilityServiceInstructorEntity(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as int,firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
-as String,lastName: null == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
-as String,
+as int,fullName: null == fullName ? _self.fullName : fullName // ignore: cast_nullable_to_non_nullable
+as String,isRegistered: null == isRegistered ? _self.isRegistered : isRegistered // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

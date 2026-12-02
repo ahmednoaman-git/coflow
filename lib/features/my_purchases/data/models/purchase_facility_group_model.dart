@@ -10,6 +10,7 @@ class PurchaseFacilityGroupModel {
   const PurchaseFacilityGroupModel({
     required this.id,
     this.name,
+    this.logo,
     this.tags = const [],
     this.purchases = const [],
   });
@@ -17,6 +18,10 @@ class PurchaseFacilityGroupModel {
   /// The facility's id.
   final int id;
   final String? name;
+
+  /// The facility's logo URL — the header avatar for gift rows, which carry
+  /// no facility record of their own.
+  final String? logo;
 
   /// The facility's tags — only read for their activity line, which gift rows
   /// (they carry no facility record) need to open the facility.

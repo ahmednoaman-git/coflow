@@ -2,7 +2,7 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'facility_service_model.g.dart';
 
-/// Response model for `services/{facilityId}?type=<activity|flow|course>`.
+/// Response model for `services/{facilityId}?type=<go|pro|flow>`.
 @JsonSerializable(fieldRename: FieldRename.snake, checked: true)
 class FacilityServicesResponseModel {
   const FacilityServicesResponseModel({
@@ -61,8 +61,9 @@ class CollapsedFacilityServiceModel {
   final int? durationListId;
   final String? image;
 
-  /// The API sends this as a number or, since Sep 2026, a numeric string.
-  @JsonKey(fromJson: _countFromJson)
+  /// Reservations plus collections. Sent as `reservations_and_collections`
+  /// since Nov 2026 (`reservations` before), as a number or a numeric string.
+  @JsonKey(readValue: _readReservations, fromJson: _countFromJson)
   final int? reservations;
 
   final FacilityServiceDurationListModel? durationList;
@@ -73,6 +74,9 @@ class CollapsedFacilityServiceModel {
 
   Map<String, dynamic> toJson() => _$CollapsedFacilityServiceModelToJson(this);
 }
+
+Object? _readReservations(Map<dynamic, dynamic> json, String _) =>
+    json['reservations_and_collections'] ?? json['reservations'];
 
 int? _countFromJson(Object? value) => value is num ? value.toInt() : int.tryParse('${value ?? ''}');
 

@@ -2,9 +2,10 @@ import 'package:coflow_users_v2/core/core.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../domain/enums/enums.dart';
+import '../../services/components/facility_service_type_labels.dart';
 
-/// Activities/Courses switch shown when a facility schedules more than one
-/// listing type (Pro accounts).
+/// GO/PRO switch shown when a facility schedules more than one listing type
+/// (Pro accounts).
 class SessionTypeSelector extends StatelessWidget {
   const SessionTypeSelector({
     super.key,
@@ -19,18 +20,12 @@ class SessionTypeSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-
     return EzSlidingSelector<FacilityServiceType>(
       segments: [
         for (final type in types)
           EzSlidingSegment(
             value: type,
-            label: switch (type) {
-              FacilityServiceType.flow => l10n.facilityDetails_flowsTab,
-              FacilityServiceType.activity => l10n.facilityDetails_activitiesTab,
-              FacilityServiceType.course => l10n.facilityDetails_coursesTab,
-            }.toUpperCase(),
+            label: type.segmentLabel(context),
           ),
       ],
       selectedValue: selectedType,

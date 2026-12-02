@@ -12,9 +12,9 @@ class ServicesEmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final message = switch (type) {
-      FacilityServiceType.activity => l10n.facilityDetails_noActivities,
+      FacilityServiceType.go => l10n.facilityDetails_noActivities,
       FacilityServiceType.flow => l10n.facilityDetails_noFlows,
-      FacilityServiceType.course => l10n.facilityDetails_noCourses,
+      FacilityServiceType.pro => l10n.facilityDetails_noProActivities,
     };
 
     return Padding(

@@ -6,14 +6,16 @@ import '../../../../domain/enums/enums.dart';
 import '../pricing/pricing_tab_screen.dart';
 import '../profile/profile_tab_screen.dart';
 import '../schedule/schedule_tab_screen.dart';
+import '../services/activities_tab_screen.dart';
 import '../services/services_tab_screen.dart';
 
 /// Utility class for facility tab management.
 ///
 /// Tabs are resolved dynamically from [AccountType] and [SubscriptionStatus]:
 /// - **Profile** — always shown.
-/// - **Activities/Flows** — shown depending on account feature.
-/// - **Courses** — shown for Pro accounts.
+/// - **Activities** — GO activities, plus PRO activities behind a GO/PRO
+///   switch on Pro accounts (see [activityTypes]).
+/// - **Flows** — shown for Flow accounts.
 /// - **Schedule/Calendar** — shown depending on subscription tier.
 /// - **Pricing** — shown when [FacilityFeature.purchasing] is available.
 ///
@@ -32,9 +34,8 @@ class FacilityUtils {
 
     return [
       l10n.facilityDetails_profileTab,
-      if (features.contains(FacilityFeature.activities)) l10n.facilityDetails_activitiesTab,
+      if (activityTypes(features).isNotEmpty) l10n.facilityDetails_activitiesTab,
       if (features.contains(FacilityFeature.flows)) l10n.facilityDetails_flowsTab,
-      if (features.contains(FacilityFeature.courses)) l10n.facilityDetails_coursesTab,
       if (features.contains(FacilityFeature.schedule)) l10n.facilityDetails_scheduleTab,
       if (features.contains(FacilityFeature.calendar)) l10n.facilityDetails_calendarTab,
       if (features.contains(FacilityFeature.purchasing)) l10n.facilityDetails_pricingTab,
@@ -43,20 +44,25 @@ class FacilityUtils {
 
   static List<Widget> getFacilityTabWidgets(CollapsedFacilityEntity facility) {
     final features = facility.accountType.features(facility.subscriptionStatus);
+    final activities = activityTypes(features);
 
     return [
       const ProfileTabScreen(),
-      if (features.contains(FacilityFeature.activities))
-        const ServicesTabScreen(type: FacilityServiceType.activity),
+      if (activities.isNotEmpty) ActivitiesTabScreen(types: activities),
       if (features.contains(FacilityFeature.flows))
         const ServicesTabScreen(type: FacilityServiceType.flow),
-      if (features.contains(FacilityFeature.courses))
-        const ServicesTabScreen(type: FacilityServiceType.course),
       if (features.contains(FacilityFeature.schedule)) const ScheduleTabScreen(),
       if (features.contains(FacilityFeature.calendar)) const ScheduleTabScreen(),
       if (features.contains(FacilityFeature.purchasing)) const PricingTabScreen(),
     ];
   }
+
+  /// The activity types behind the Activities tab, in GO/PRO switch order.
+  /// More than one shows the switch.
+  static List<FacilityServiceType> activityTypes(Set<FacilityFeature> features) => [
+    if (features.contains(FacilityFeature.goActivities)) FacilityServiceType.go,
+    if (features.contains(FacilityFeature.proActivities)) FacilityServiceType.pro,
+  ];
 
   /// Index of the Pricing tab within [getFacilityTabWidgets] for [facility].
   /// Used to programmatically switch the main tab (e.g. the "View Pricing"
@@ -65,9 +71,8 @@ class FacilityUtils {
     final features = facility.accountType.features(facility.subscriptionStatus);
 
     var index = 0; // Profile
-    if (features.contains(FacilityFeature.activities)) index++;
+    if (activityTypes(features).isNotEmpty) index++;
     if (features.contains(FacilityFeature.flows)) index++;
-    if (features.contains(FacilityFeature.courses)) index++;
     if (features.contains(FacilityFeature.schedule)) index++;
     if (features.contains(FacilityFeature.calendar)) index++;
     return index;

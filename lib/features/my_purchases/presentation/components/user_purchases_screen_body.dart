@@ -33,9 +33,9 @@ class UserPurchasesScreenBody extends StatelessWidget {
                 spacing: spacing.s24,
                 children: [
                   _PeriodSelector(period: period, onSelected: cubit.selectPeriod),
-                  // Keyed by tab so each keeps its own fade-in and skeleton.
-                  KeyedSubtree(
-                    key: ValueKey(period),
+                  // One pane per tab, so each keeps its own fade-in and skeleton.
+                  FadeSwitcher(
+                    value: period,
                     child:
                         AsyncHandler<
                           UserPurchasesCubit,

@@ -78,8 +78,8 @@ class FacilityScheduleStubDataSource {
 
   List<_SessionTemplate> _templatesFor(FacilityServiceType type) => switch (type) {
     FacilityServiceType.flow => _flowTemplates,
-    FacilityServiceType.activity => _activityTemplates,
-    FacilityServiceType.course => _courseTemplates,
+    FacilityServiceType.go => _goTemplates,
+    FacilityServiceType.pro => _proTemplates,
   };
 }
 
@@ -172,7 +172,7 @@ const _flowTemplates = <_SessionTemplate>[
   ),
 ];
 
-const _activityTemplates = <_SessionTemplate>[
+const _goTemplates = <_SessionTemplate>[
   _SessionTemplate(
     serviceId: 572,
     name: 'Horse Ride',
@@ -202,7 +202,7 @@ const _activityTemplates = <_SessionTemplate>[
   ),
 ];
 
-const _courseTemplates = <_SessionTemplate>[
+const _proTemplates = <_SessionTemplate>[
   _SessionTemplate(
     serviceId: 580,
     name: 'Beginner Riding Course',

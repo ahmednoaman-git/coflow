@@ -11,13 +11,13 @@ void main() {
       expect(level, const FacilityServiceLevel.allLevels());
     });
 
-    test('falls back to allLevels for course listings with a null level', () {
-      final level = FacilityServiceMapper.mapLevel(null, FacilityServiceType.course);
+    test('falls back to allLevels for PRO listings with a null level', () {
+      final level = FacilityServiceMapper.mapLevel(null, FacilityServiceType.pro);
       expect(level, const FacilityServiceLevel.allLevels());
     });
 
-    test('stays null for activity listings with a null level', () {
-      final level = FacilityServiceMapper.mapLevel(null, FacilityServiceType.activity);
+    test('stays null for GO listings with a null level', () {
+      final level = FacilityServiceMapper.mapLevel(null, FacilityServiceType.go);
       expect(level, isNull);
     });
 
@@ -73,7 +73,7 @@ void main() {
           ],
           services: [CollapsedFacilityServiceModel(id: 20, name: 'Root Service')],
         ),
-        FacilityServiceType.activity,
+        FacilityServiceType.go,
       );
 
       expect(entity.folders, hasLength(1));

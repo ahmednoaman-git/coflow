@@ -3,6 +3,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../../activity_line/domain/entities/collapsed_facility_entity.dart';
 import '../../domain/entities/entities.dart';
+import '../../domain/enums/enums.dart';
 
 part 'facility_details_state.freezed.dart';
 
@@ -22,12 +23,15 @@ abstract class FacilityDetailsState with _$FacilityDetailsState {
     @Default(true) bool isResolved,
     @Default(FacilityDetailsTab.profile) FacilityDetailsTab selectedTab,
     @Default(FacilityPricingTab.tickets) FacilityPricingTab selectedPricingTab,
+
+    /// The side of the Activities tab's GO/PRO switch (PRO facilities).
+    @Default(FacilityServiceType.go) FacilityServiceType selectedActivityType,
     @Default(AsyncState.idle()) AsyncState<FacilityProfileEntity> profileRequest,
     @Default(AsyncState.idle()) AsyncState<List<FacilityPromotionEntity>> promotionsRequest,
     @Default(AsyncState.idle()) AsyncState<List<FacilityTicketEntity>> ticketsRequest,
-    @Default(AsyncState.idle()) AsyncState<FacilityServicesEntity> activitiesRequest,
+    @Default(AsyncState.idle()) AsyncState<FacilityServicesEntity> goRequest,
     @Default(AsyncState.idle()) AsyncState<FacilityServicesEntity> flowsRequest,
-    @Default(AsyncState.idle()) AsyncState<FacilityServicesEntity> coursesRequest,
+    @Default(AsyncState.idle()) AsyncState<FacilityServicesEntity> proRequest,
 
     /// Outcome of the save toggle's taps: idle while the user is tapping or
     /// the server catches up, then the saved flag the server settled on, or

@@ -45,9 +45,9 @@ abstract final class FacilityServiceMapper {
   }
 
   /// Maps the API level, falling back to [FacilityServiceLevel.allLevels]
-  /// for flow/course listings when the backend returns a null level (a known
+  /// for flow/PRO listings when the backend returns a null level (a known
   /// bug — the level is set on the admin side but the listing endpoint drops
-  /// it). Plain activities have no level, so a null stays null there.
+  /// it). GO activities have no level, so a null stays null there.
   static FacilityServiceLevel? mapLevel(
     FacilityServiceLevelModel? level,
     FacilityServiceType type,
@@ -56,7 +56,7 @@ abstract final class FacilityServiceMapper {
       return FacilityServiceLevel.custom(name: level.name, colorHex: level.color ?? '');
     }
 
-    if (type == FacilityServiceType.activity) {
+    if (type == FacilityServiceType.go) {
       return null;
     }
 

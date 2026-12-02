@@ -115,7 +115,8 @@
   "facilityDetails_profileTab": "Profile",
   "facilityDetails_activitiesTab": "Activities",
   "facilityDetails_flowsTab": "Flows",
-  "facilityDetails_coursesTab": "Courses",
+  "facilityDetails_goSegment": "GO",
+  "facilityDetails_proSegment": "PRO",
   "facilityDetails_pricingTab": "Pricing",
   "facilityDetails_scheduleTab": "Schedule",
   "facilityDetails_calendarTab": "Calendar",
@@ -191,7 +192,7 @@
   "facilityDetails_viewPricing": "View Pricing",
   "facilityDetails_noActivities": "No activities available yet",
   "facilityDetails_noFlows": "No flows available yet",
-  "facilityDetails_noCourses": "No courses available yet",
+  "facilityDetails_noProActivities": "No PRO activities available yet",
   "facilityDetails_folderTitle": "{name} ({count})",
   "@facilityDetails_folderTitle": {
     "placeholders": {
@@ -247,16 +248,10 @@
       "count": {"type": "int"}
     }
   },
-  "facilitySchedule_courseCount": "{count, plural, =0{No Courses} =1{1 Course} other{{count} Courses}}",
-  "@facilitySchedule_courseCount": {
-    "placeholders": {
-      "count": {"type": "int"}
-    }
-  },
   "facilitySchedule_ladiesOnly": "Ladies Only",
   "facilitySchedule_noFlows": "No flows scheduled on this day",
   "facilitySchedule_noActivities": "No activities scheduled on this day",
-  "facilitySchedule_noCourses": "No courses scheduled on this day",
+  "facilitySchedule_noProActivities": "No PRO activities scheduled on this day",
   "facilitySchedule_waitingCount": "{count, plural, =1{1 waiting} other{{count} waiting}}",
   "@facilitySchedule_waitingCount": {
     "placeholders": {
@@ -394,7 +389,7 @@
   },
   "search_typeActivity": "Activity",
   "search_typeFlow": "Flow",
-  "search_typeCourse": "Course",
+  "search_typeProActivity": "PRO Activity",
   "search_noResults": "No results found",
   "search_noResultsHint": "Try a different keyword",
 
@@ -410,6 +405,19 @@
   "facilityDetails_saveAdded": "Added to your profiles",
   "facilityDetails_saveRemoved": "Removed from your profiles",
   "facilityDetails_saveFailed": "Couldn't update your saved profiles",
+  "facilityDetails_shareMessage": "Check out {name} on Coflow",
+  "@facilityDetails_shareMessage": {
+    "description": "Text shared with a facility's link, above the URL.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "facilityDetails_shareMessageUnnamed": "Check out this place on Coflow",
+  "@facilityDetails_shareMessageUnnamed": {
+    "description": "Text shared with a facility's link while its name is still loading."
+  },
   "facilityDetails_trackingOn": "You'll get this facility's updates",
   "facilityDetails_trackingOff": "Updates turned off",
   "facilityDetails_trackingFailed": "Couldn't update tracking",
@@ -493,5 +501,50 @@
   "accountInfo_fieldRequired": "This field is required",
   "accountInfo_invalidEmail": "Enter a valid email address",
   "accountInfo_searchNationality": "Search nationality...",
-  "accountInfo_noNationalitiesFound": "No nationalities found"
+  "accountInfo_noNationalitiesFound": "No nationalities found",
+  "appFaq_subtitle": "Answers to the questions customers ask us most.",
+  "appFaq_empty": "No questions yet",
+  "appFaq_emptyHint": "Can't find what you need? Send us a support request.",
+  "legal_empty": "This document isn't available yet",
+  "support_requestTitle": "Request #{id}",
+  "@support_requestTitle": {"placeholders":{"id":{"type":"int"}}},
+  "support_statusNew": "New",
+  "support_statusPending": "Pending",
+  "support_statusResolved": "Resolved",
+  "support_issue": "Issue",
+  "support_image": "Image",
+  "support_adminNote": "Admin Note",
+  "support_noReplyYet": "No reply yet. We'll get back to you soon.",
+  "support_empty": "No support requests yet",
+  "support_emptyHint": "If something doesn't look right, let us know and we'll look into it.",
+  "support_newRequest": "Support Request",
+  "support_createTitle": "Something doesn't look right?",
+  "support_createSubtitle": "Let us know & we'll look into it right away!",
+  "support_issueHint": "Issue Description",
+  "support_issueRequired": "Describe the issue",
+  "support_issueTooShort": "Add a little more detail (at least {count} characters)",
+  "@support_issueTooShort": {"placeholders":{"count":{"type":"int"}}},
+  "support_uploadImage": "Upload Image",
+  "support_optional": "Optional",
+  "support_submit": "Submit Request",
+  "support_created": "Your request was sent",
+  "preferences_title": "Preferences",
+  "preferences_heroTitle": "What moves you?",
+  "preferences_subtitle": "Pick the activities you're into, and we'll use them to tailor what you see.",
+  "preferences_pickedCount": "{count} picked",
+  "@preferences_pickedCount": {"placeholders":{"count":{"type":"int"}}},
+  "preferences_empty": "No activities to pick from yet",
+  "preferences_save": "Save",
+  "preferences_saved": "Your preferences were saved",
+  "preferences_pickAtLeastOne": "Pick at least one activity to save.",
+  "preferences_recenter": "Back to the middle",
+  "notifications_title": "Notifications",
+  "notifications_empty": "No notifications yet",
+  "notifications_emptyHint": "Updates about your bookings and the places you follow will show up here.",
+  "deleteAccount_action": "Delete account",
+  "deleteAccount_title": "Delete your account?",
+  "deleteAccount_body": "This permanently deletes your Coflow account. Your profile, saved places, bookings, purchases and gifts will be gone, and this can't be undone.",
+  "deleteAccount_understand": "I understand that this can't be undone",
+  "deleteAccount_confirm": "Delete",
+  "deleteAccount_done": "Your account was deleted"
 }

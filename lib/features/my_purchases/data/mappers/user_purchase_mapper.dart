@@ -18,18 +18,20 @@ abstract final class UserPurchaseMapper {
           purchase,
           facilityId: group.id,
           facilityName: group.name,
+          facilityLogo: group.logo,
           activityLineId: group.tags.map((tag) => tag.activityLineId).nonNulls.firstOrNull,
         ),
   ];
 
-  /// [facilityId] and [facilityName] come from the enclosing group, when there
-  /// is one; a lone row (`purchases/{id}`) falls back to its own facility.
-  /// [activityLineId] lets a row without a facility record (a gift) still open
-  /// its facility, as a preview.
+  /// [facilityId], [facilityName] and [facilityLogo] come from the enclosing
+  /// group, when there is one; a lone row (`purchases/{id}`) falls back to its
+  /// own facility. [activityLineId] lets a row without a facility record (a
+  /// gift) still open its facility, as a preview.
   static UserPurchaseEntity toEntity(
     UserPurchaseModel model, {
     int? facilityId,
     String? facilityName,
+    String? facilityLogo,
     int? activityLineId,
   }) {
     final facilityModel = model.facility;
@@ -37,7 +39,7 @@ abstract final class UserPurchaseMapper {
     final resolvedName = _firstNonEmpty([facilityName, facilityModel?.name]) ?? '';
     final facility = facilityModel != null
         ? ActivityLineMapper.toFacilityEntity(facilityModel)
-        : _facilityPreview(resolvedId, resolvedName, activityLineId);
+        : _facilityPreview(resolvedId, resolvedName, facilityLogo, activityLineId);
 
     final paidAmount = _sumPayments(model.payments, 'paid');
     final refundedAt = model.payments
@@ -92,12 +94,18 @@ abstract final class UserPurchaseMapper {
   /// What the facility screen needs to open at once, for a row that carried
   /// no facility record; the screen fills in the rest from the profile it
   /// loads (the Home dashboard opens facilities the same way).
-  static CollapsedFacilityEntity? _facilityPreview(int id, String name, int? activityLineId) {
+  static CollapsedFacilityEntity? _facilityPreview(
+    int id,
+    String name,
+    String? logoUrl,
+    int? activityLineId,
+  ) {
     if (id <= 0 || name.isEmpty || activityLineId == null) return null;
 
     return CollapsedFacilityEntity(
       id: id,
       name: name,
+      logoUrl: _firstNonEmpty([logoUrl]),
       description: '',
       activityLine: ActivityLineEntity.fromId(activityLineId),
       accountType: const GoAccount(),

@@ -49,10 +49,13 @@ class _PricingTabScreenState extends State<PricingTabScreen> {
                 (cubit) => cubit.state.selectedPricingTab,
               );
 
-              return switch (selectedTab) {
-                FacilityPricingTab.tickets => const FacilityTickets(),
-                FacilityPricingTab.promotions => const FacilityPromotions(),
-              };
+              return FadeSwitcher(
+                value: selectedTab,
+                child: switch (selectedTab) {
+                  FacilityPricingTab.tickets => const FacilityTickets(),
+                  FacilityPricingTab.promotions => const FacilityPromotions(),
+                },
+              );
             },
           ),
         ],
